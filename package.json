@@ -1,0 +1,11 @@
+{
+  "name": "medvoice",
+  "version": "0.1.0",
+  "description": "Multilingual voice medicine reminder for older adults (27 languages, offline)",
+  "license": "MIT",
+  "scripts": {
+    "check": "node tools/check-langs.js",
+    "test": "node --test tests/core.test.js",
+    "build": "node tools/build.js"
+  }
+}
