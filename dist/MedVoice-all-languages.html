@@ -1,0 +1,4100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e4f">
+<title>MedVoice</title>
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgZmlsbD0iIzBiNmU0ZiIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC0zNSAyNTYgMjU2KSI+PHJlY3QgeD0iMTI2IiB5PSIxOTYiIHdpZHRoPSIyNjAiIGhlaWdodD0iMTIwIiByeD0iNjAiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyNTYiIHk9IjE5NiIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIxMjAiIHJ4PSIwIiBmaWxsPSIjZmZkMjRhIi8+PHJlY3QgeD0iMzI2IiB5PSIxOTYiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMjAiIHJ4PSI2MCIgZmlsbD0iI2ZmZDI0YSIvPjwvZz48cGF0aCBkPSJNMzY4IDM2MGMyNiAwIDI2IDQwIDUyIDQwTTM2OCAzMzBjNDQgMCA0NCAxMDAgODggMTAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=">
+<style>
+:root{--bg:#fffdf7;--fg:#1b1b1b;--muted:#555;--card:#fff;--line:#d9d4c7;--green:#0b6e4f;--green2:#0a8a61;--blue:#1d4ed8;--red:#b42318;--grey:#e9e5da;--due:#fff3c4;
+--fs:clamp(20px,4.6vw,30px);font-size:var(--fs)}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#f4f4f4;--muted:#bbb;--card:#1d1d1d;--line:#3a3a3a;--grey:#2c2c2c;--due:#3d3410}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","Noto Sans Arabic",sans-serif;line-height:1.35}
+.screen{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.hidden{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:1.2rem;margin:0}
+.clock{font-size:2.6rem;font-weight:700;letter-spacing:.02em}
+.icon{font-size:1.4rem;background:none;border:2px solid var(--line);border-radius:14px;width:64px;height:64px;color:var(--fg)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.card.due{background:var(--due);border-color:#e0b100}
+.label{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+.due-names{font-size:1.6rem;font-weight:800;margin:6px 0}
+.due-time{color:var(--muted);margin-bottom:10px}
+.next-text{font-size:1.2rem;font-weight:700}
+button,.filebtn{font:inherit;border-radius:16px;border:0;cursor:pointer;color:#fff;touch-action:manipulation}
+.huge{display:block;width:100%;min-height:120px;font-size:1.6rem;font-weight:800;margin:8px 0}
+.big{display:block;width:100%;min-height:76px;font-size:1.05rem;font-weight:700;margin:8px 0}
+.small{min-height:56px;padding:0 18px;margin:6px 6px 6px 0;font-size:.85rem;background:var(--grey);color:var(--fg);display:inline-flex;align-items:center}
+.filebtn input{display:none}
+.green{background:var(--green)}.green:active{background:var(--green2)}
+.blue{background:var(--blue)}.red{background:var(--red)}.grey{background:var(--grey);color:var(--fg)}
+.back{width:auto;padding:0 20px}
+.heard{min-height:1.4em;color:var(--muted);font-size:.85rem;text-align:center}
+.today{list-style:none;margin:0;padding:0}
+.today li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.today li:last-child{border-bottom:0}
+.st{font-weight:700;white-space:nowrap}.st.taken{color:var(--green)}.st.missed{color:var(--red)}.st.due{color:#a15c00}.st.later{color:var(--muted)}
+.photo{max-width:100%;max-height:34vh;border-radius:12px;display:block;margin:0 auto 6px}
+.photo.small{max-height:120px;margin:6px 0}
+.meds{list-style:none;margin:0;padding:0}
+.meds li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.form label{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:.85rem}
+.form label.check{flex-direction:row;align-items:center;gap:10px}
+.form label.check input{width:32px;height:32px}
+input[type=text],input[type=number],input[type=url],input[type=time],select{font:inherit;font-size:1rem;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg);min-height:56px}
+.timeRow{display:flex;gap:8px;align-items:center;margin:4px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.8rem}
+.warn{color:var(--red);font-size:.8rem}
+.disclaimer{color:var(--muted);font-size:.72rem;text-align:center;margin-top:18px}
+.about{color:var(--muted);font-size:.7rem;text-align:center}
+.overlay{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;z-index:9;text-align:center}
+.overlay .huge{max-width:560px}
+.overlay select{margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:14px;font-size:.9rem;z-index:10}
+[dir=rtl] .today li,[dir=rtl] .meds li{flex-direction:row-reverse}
+
+</style>
+</head>
+<body>
+<!-- Start overlay: browsers only allow sound after one tap -->
+<div id="start" class="overlay">
+  <button id="startBtn" class="huge green" data-i18n="tapToStart">Tap here to start</button>
+  <p class="hint" data-i18n="startHint"></p>
+  <select id="startLang" aria-label="Language"></select>
+</div>
+
+<main id="home" class="screen">
+  <header class="top">
+    <div id="clock" class="clock">--:--</div>
+    <button id="openSettings" class="icon" aria-label="Settings" title="Settings">⚙</button>
+  </header>
+
+  <section id="dueCard" class="card due hidden" aria-live="assertive">
+    <img id="duePhoto" class="photo hidden" alt="">
+    <div id="dueNames" class="due-names"></div>
+    <div id="dueTime" class="due-time"></div>
+    <button id="takenBtn" class="huge green" data-i18n="takenBtn">I took it</button>
+    <button id="snoozeBtn" class="big grey" data-i18n="snoozeBtn">Remind me in 10 minutes</button>
+  </section>
+
+  <section id="nextCard" class="card next" aria-live="polite">
+    <div class="label" data-i18n="nextDose">Next</div>
+    <div id="nextText" class="next-text"></div>
+  </section>
+
+  <button id="talkBtn" class="big blue" aria-live="polite"><span aria-hidden="true">🎤</span> <span id="talkLabel" data-i18n="talkBtn">Talk to me</span></button>
+  <div id="heard" class="heard" aria-live="polite"></div>
+
+  <section class="card">
+    <div class="label" data-i18n="todayList">Today</div>
+    <ul id="todayList" class="today"></ul>
+  </section>
+  <p class="disclaimer" data-i18n="disclaimer"></p>
+</main>
+
+<main id="settings" class="screen hidden">
+  <header class="top">
+    <button id="closeSettings" class="big grey back" data-i18n="back">Back</button>
+    <h1 data-i18n="settings">Settings</h1>
+  </header>
+
+  <section class="card form">
+    <label><span data-i18n="language">Language</span><select id="langSel"></select></label>
+    <p id="voiceWarn" class="warn hidden" data-i18n="noVoice"></p>
+    <label><span data-i18n="rate">Speaking speed</span><input id="rate" type="range" min="0.5" max="1.3" step="0.05"></label>
+    <label><span data-i18n="repeatEvery">Repeat every</span><input id="repeatEvery" type="number" min="1" max="60"></label>
+    <label><span data-i18n="maxRepeats">Repeats</span><input id="maxRepeats" type="number" min="0" max="10"></label>
+    <label class="check"><input id="autoListen" type="checkbox"> <span data-i18n="autoListen"></span></label>
+  </section>
+
+  <section class="card">
+    <ul id="medList" class="meds"></ul>
+    <button id="addMed" class="big green" data-i18n="addMed">Add a medicine</button>
+  </section>
+
+  <section id="medForm" class="card form hidden">
+    <label><span data-i18n="medName">Name</span><input id="fName" type="text" maxlength="60" autocomplete="off"></label>
+    <div><span class="label" data-i18n="times">Times</span><div id="fTimes"></div>
+      <button id="fAddTime" class="small" data-i18n="addTime">Add a time</button></div>
+    <label><span data-i18n="stock">Pills left</span><input id="fStock" type="number" min="0"></label>
+    <label><span data-i18n="lowStockAt">Warn at</span><input id="fLow" type="number" min="0"></label>
+    <label><span data-i18n="photo">Photo</span><input id="fPhoto" type="file" accept="image/*" capture="environment"></label>
+    <img id="fPhotoPrev" class="photo small hidden" alt="">
+    <div class="row">
+      <button id="fRec" class="small" data-i18n="recordVoice">Record</button>
+      <button id="fPlay" class="small hidden" data-i18n="playVoice">Play</button>
+      <button id="fDelVoice" class="small hidden" data-i18n="removeVoice">Remove</button>
+    </div>
+    <div class="row">
+      <button id="fSave" class="big green" data-i18n="save">Save</button>
+      <button id="fDelete" class="big red hidden" data-i18n="delete">Delete</button>
+    </div>
+  </section>
+
+  <section class="card form">
+    <div class="label" data-i18n="family">Family alerts</div>
+    <p class="hint" data-i18n="familyHelp"></p>
+    <label class="check"><input id="famOn" type="checkbox"> <span data-i18n="family"></span></label>
+    <label><span data-i18n="familyWho">Name</span><input id="famWho" type="text" maxlength="40"></label>
+    <label><span data-i18n="familyTopic">Topic</span><input id="famTopic" type="text" maxlength="64" autocomplete="off"></label>
+    <label><span>ntfy server</span><input id="famServer" type="url"></label>
+    <label class="check"><input id="famNames" type="checkbox"> <span data-i18n="includeNames"></span></label>
+    <button id="famTest" class="small" data-i18n="testAlert">Send a test</button>
+  </section>
+
+  <section class="card form">
+    <button id="shareSum" class="small" data-i18n="shareSummary">Share summary</button>
+    <button id="exportBtn" class="small" data-i18n="exportData">Back up</button>
+    <label class="small filebtn"><span data-i18n="importData">Restore</span><input id="importFile" type="file" accept="application/json"></label>
+    <button id="csvBtn" class="small" data-i18n="csv">CSV</button>
+  </section>
+  <p class="disclaimer" data-i18n="disclaimer"></p>
+  <p class="about">MedVoice · MIT License · <span id="langCount"></span></p>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<!-- language packs: one file per language -->
+<script>
+/* Language pack: English — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["en"] = {
+ "code": "en",
+ "meta": {
+  "name": "English",
+  "english": "English",
+  "tts": "en-US",
+  "asr": "en-US",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Medicine reminder",
+  "tapToStart": "Tap here to start",
+  "startHint": "The screen stays on and I will speak when it is time.",
+  "takenBtn": "I took it",
+  "snoozeBtn": "Remind me in 10 minutes",
+  "talkBtn": "Talk to me",
+  "listening": "Listening…",
+  "nextDose": "Next",
+  "allDoneToday": "All done for today",
+  "nothingScheduled": "No medicines set up yet",
+  "todayList": "Today",
+  "statusTaken": "Taken",
+  "statusMissed": "Missed",
+  "statusDue": "Now",
+  "statusLater": "Later",
+  "settings": "Settings",
+  "back": "Back",
+  "addMed": "Add a medicine",
+  "edit": "Edit",
+  "medName": "Name of the medicine",
+  "times": "Times",
+  "addTime": "Add a time",
+  "stock": "Pills left (optional)",
+  "lowStockAt": "Warn when this many are left",
+  "photo": "Photo of the box",
+  "recordVoice": "Record a family voice",
+  "stopRec": "Stop recording",
+  "playVoice": "Play",
+  "removeVoice": "Remove voice",
+  "save": "Save",
+  "delete": "Delete",
+  "language": "Language",
+  "rate": "Speaking speed",
+  "repeatEvery": "Repeat every (minutes)",
+  "maxRepeats": "Number of repeats",
+  "autoListen": "Listen for an answer after each reminder",
+  "family": "Family alerts",
+  "familyHelp": "When a dose is missed, a message is pushed to the family through ntfy (free, open source). Family members install the ntfy app and subscribe to the same topic.",
+  "familyWho": "Name to show (e.g. Mum)",
+  "familyTopic": "Topic (a long secret word)",
+  "includeNames": "Include medicine names in messages",
+  "testAlert": "Send a test message",
+  "shareSummary": "Share weekly summary",
+  "exportData": "Back up data",
+  "importData": "Restore data",
+  "csv": "Export history (CSV)",
+  "noVoice": "This device has no voice for this language. Text will still show, and a chime will sound.",
+  "noMic": "Voice input is not available here. Please use the big button.",
+  "disclaimer": "This app only reminds and records. It does not give medical advice. Follow your doctor or pharmacist.",
+  "saved": "Saved"
+ },
+ "say": {
+  "remind": "{name}. Time for your medicine. When you have taken it, say \"taken\", or press the big green button.",
+  "remindAgain": "Reminder again: {name}. Please take it, then say \"taken\".",
+  "takenOk": "Well done. I have recorded it.",
+  "earlyTaken": "Recorded. That was your {time} medicine.",
+  "alreadyTaken": "You already recorded your medicine at {time}. Nothing else is due now.",
+  "nothingDue": "Nothing is due right now.",
+  "todayStatus": "Today you have taken {taken}. {left} still to come. Missed: {missed}.",
+  "allTaken": "Yes. You have taken everything for today.",
+  "nextAt": "Next is at {time}: {name}.",
+  "noNext": "There is nothing more today.",
+  "whichMeds": "Today's medicines: {list}.",
+  "didntGet": "Sorry, I did not catch that. You can press the big button.",
+  "snoozed": "All right. I will remind you again in {min} minutes.",
+  "lowStock": "{name} is running low. Please ask for a refill.",
+  "familyMissed": "{who}: the {time} medicine ({name}) has not been confirmed.",
+  "summary": "Last {days} days: {taken} taken, {missed} missed ({pct}%).",
+  "someone": "Your family member",
+  "aMed": "medicine",
+  "listSep": ", ",
+  "helpText": "You can say: \"taken\", \"did I take my medicine today\", \"what is next\", or \"later\"."
+ },
+ "intents": {
+  "taken": [
+   "taken",
+   "i took it",
+   "took it",
+   "i have taken",
+   "done",
+   "finished",
+   "yes i did",
+   "ate it"
+  ],
+  "notYet": [
+   "not yet",
+   "not now"
+  ],
+  "snooze": [
+   "later",
+   "remind me later",
+   "wait",
+   "snooze",
+   "in a while"
+  ],
+  "askToday": [
+   "did i take",
+   "have i taken",
+   "did i already"
+  ],
+  "askNext": [
+   "what is next",
+   "whats next",
+   "next one",
+   "when is the next",
+   "next medicine"
+  ],
+  "askWhich": [
+   "which medicine",
+   "what medicine",
+   "which pills",
+   "what do i take"
+  ],
+  "help": [
+   "help",
+   "what can i say"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Arabic — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["ar"] = {
+ "code": "ar",
+ "meta": {
+  "name": "العربية",
+  "english": "Arabic",
+  "tts": "ar-SA",
+  "asr": "ar-SA",
+  "dir": "rtl",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "تذكير الدواء",
+  "tapToStart": "اضغط هنا للبدء",
+  "startHint": "ستبقى الشاشة مضاءة، وسأتكلم عندما يحين الوقت.",
+  "takenBtn": "أخذته",
+  "snoozeBtn": "ذكّرني بعد 10 دقائق",
+  "talkBtn": "تحدّث معي",
+  "listening": "أستمع…",
+  "nextDose": "التالي",
+  "allDoneToday": "أخذت كل أدوية اليوم",
+  "nothingScheduled": "لم تُضف أدوية بعد",
+  "todayList": "اليوم",
+  "statusTaken": "أُخذ",
+  "statusMissed": "فات",
+  "statusDue": "الآن",
+  "statusLater": "لاحقًا",
+  "settings": "الإعدادات",
+  "back": "رجوع",
+  "addMed": "إضافة دواء",
+  "edit": "تعديل",
+  "medName": "اسم الدواء",
+  "times": "المواعيد",
+  "addTime": "إضافة موعد",
+  "stock": "الحبوب المتبقية (اختياري)",
+  "lowStockAt": "نبّهني عندما يتبقى",
+  "photo": "صورة علبة الدواء",
+  "recordVoice": "سجّل صوت أحد أفراد العائلة",
+  "stopRec": "أوقف التسجيل",
+  "playVoice": "تشغيل",
+  "removeVoice": "حذف التسجيل",
+  "save": "حفظ",
+  "delete": "حذف",
+  "language": "اللغة",
+  "rate": "سرعة الكلام",
+  "repeatEvery": "كرّر كل (دقائق)",
+  "maxRepeats": "عدد مرات التكرار",
+  "autoListen": "استمع للرد بعد كل تذكير",
+  "family": "تنبيه العائلة",
+  "familyHelp": "إذا فات موعد الدواء تُرسل رسالة إلى العائلة عبر ntfy (مجاني ومفتوح المصدر). يثبّت أفراد العائلة تطبيق ntfy ويشتركون في الموضوع نفسه.",
+  "familyWho": "الاسم الظاهر (مثل: أمي)",
+  "familyTopic": "الموضوع (كلمة سرية طويلة)",
+  "includeNames": "اذكر اسم الدواء في الرسائل",
+  "testAlert": "أرسل رسالة تجريبية",
+  "shareSummary": "شارك ملخص الأسبوع",
+  "exportData": "نسخ احتياطي",
+  "importData": "استعادة البيانات",
+  "csv": "تصدير السجل (CSV)",
+  "noVoice": "لا يوجد صوت لهذه اللغة على هذا الجهاز. سيظهر النص ويرن جرس.",
+  "noMic": "الإدخال الصوتي غير متاح هنا. اضغط الزر الكبير من فضلك.",
+  "disclaimer": "هذا التطبيق يذكّر ويسجّل فقط، ولا يقدّم أي نصيحة طبية. اتبع تعليمات الطبيب أو الصيدلي.",
+  "saved": "تم الحفظ"
+ },
+ "say": {
+  "remind": "{name}. حان وقت الدواء. بعد أن تأخذه قل \"أخذته\"، أو اضغط الزر الأخضر الكبير.",
+  "remindAgain": "تذكير مرة أخرى: {name}. من فضلك خذ الدواء ثم قل \"أخذته\".",
+  "takenOk": "أحسنت. سجّلت ذلك.",
+  "earlyTaken": "تم التسجيل. كان هذا دواء الساعة {time}.",
+  "alreadyTaken": "لقد سجّلت أخذ الدواء الساعة {time}. لا يوجد دواء آخر الآن.",
+  "nothingDue": "لا يوجد دواء الآن.",
+  "todayStatus": "أخذت اليوم {taken} مرة. بقي {left}. فاتك {missed}.",
+  "allTaken": "نعم، أخذت كل أدوية اليوم.",
+  "nextAt": "الدواء التالي الساعة {time}: {name}.",
+  "noNext": "لا شيء آخر اليوم.",
+  "whichMeds": "أدوية اليوم: {list}.",
+  "didntGet": "عذرًا، لم أسمع جيدًا. يمكنك الضغط على الزر الكبير.",
+  "snoozed": "حسنًا، سأذكّرك مرة أخرى بعد {min} دقائق.",
+  "lowStock": "{name} على وشك النفاد. اطلب كمية جديدة من فضلك.",
+  "familyMissed": "{who}: لم يتم تأكيد أخذ دواء الساعة {time} ({name}).",
+  "summary": "آخر {days} أيام: أُخذ {taken} مرة، وفات {missed} ({pct}%).",
+  "someone": "أحد أفراد العائلة",
+  "aMed": "الدواء",
+  "listSep": "، ",
+  "helpText": "يمكنك أن تقول: \"أخذته\"، \"هل أخذت دوائي اليوم\"، \"ما التالي\"، أو \"لاحقًا\"."
+ },
+ "intents": {
+  "taken": [
+   "أخذته",
+   "اخذته",
+   "أخذت الدواء",
+   "اخذت الدواء",
+   "تم",
+   "خلاص"
+  ],
+  "notYet": [
+   "ليس بعد",
+   "لم آخذ",
+   "لسه"
+  ],
+  "snooze": [
+   "لاحقا",
+   "لاحقًا",
+   "بعدين",
+   "انتظر"
+  ],
+  "askToday": [
+   "هل أخذت",
+   "هل اخذت",
+   "أخذت دوائي اليوم"
+  ],
+  "askNext": [
+   "التالي",
+   "متى الدواء",
+   "الساعة كم"
+  ],
+  "askWhich": [
+   "أي دواء",
+   "ما الدواء",
+   "ما هي الأدوية"
+  ],
+  "help": [
+   "مساعدة",
+   "ماذا أقول"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Bengali — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["bn"] = {
+ "code": "bn",
+ "meta": {
+  "name": "বাংলা",
+  "english": "Bengali",
+  "tts": "bn-IN",
+  "asr": "bn-IN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "ওষুধের রিমাইন্ডার",
+  "tapToStart": "শুরু করতে এখানে চাপুন",
+  "startHint": "স্ক্রিন জ্বলে থাকবে। সময় হলে আমি বলে মনে করিয়ে দেব।",
+  "takenBtn": "খেয়েছি",
+  "snoozeBtn": "১০ মিনিট পরে মনে করাও",
+  "talkBtn": "আমার সাথে কথা বলুন",
+  "listening": "শুনছি…",
+  "nextDose": "পরেরটা",
+  "allDoneToday": "আজকের সব ওষুধ খাওয়া হয়েছে",
+  "nothingScheduled": "এখনও কোনো ওষুধ যোগ করা হয়নি",
+  "todayList": "আজ",
+  "statusTaken": "খাওয়া হয়েছে",
+  "statusMissed": "বাদ পড়েছে",
+  "statusDue": "এখন",
+  "statusLater": "পরে",
+  "settings": "সেটিংস",
+  "back": "ফিরে যান",
+  "addMed": "ওষুধ যোগ করুন",
+  "edit": "বদলান",
+  "medName": "ওষুধের নাম",
+  "times": "সময়",
+  "addTime": "সময় যোগ করুন",
+  "stock": "বাকি ট্যাবলেট (ঐচ্ছিক)",
+  "lowStockAt": "এতগুলো বাকি থাকলে জানাও",
+  "photo": "ওষুধের বাক্সের ছবি",
+  "recordVoice": "পরিবারের কণ্ঠ রেকর্ড করুন",
+  "stopRec": "রেকর্ড থামান",
+  "playVoice": "চালান",
+  "removeVoice": "রেকর্ড মুছুন",
+  "save": "সংরক্ষণ",
+  "delete": "মুছুন",
+  "language": "ভাষা",
+  "rate": "কথার গতি",
+  "repeatEvery": "কত মিনিট পরপর আবার বলবে",
+  "maxRepeats": "কতবার আবার বলবে",
+  "autoListen": "প্রতিবার মনে করানোর পরে উত্তর শুনবে",
+  "family": "পরিবারকে জানানো",
+  "familyHelp": "ওষুধ বাদ পড়লে ntfy (বিনামূল্যে, ওপেন সোর্স) দিয়ে পরিবারকে বার্তা যাবে। পরিবারের সদস্যরা ntfy অ্যাপ নিয়ে একই টপিক সাবস্ক্রাইব করবেন।",
+  "familyWho": "দেখানোর নাম (যেমন মা)",
+  "familyTopic": "টপিক (লম্বা গোপন শব্দ)",
+  "includeNames": "বার্তায় ওষুধের নাম লিখুন",
+  "testAlert": "পরীক্ষামূলক বার্তা পাঠান",
+  "shareSummary": "সাপ্তাহিক সারাংশ শেয়ার করুন",
+  "exportData": "ডেটা ব্যাকআপ",
+  "importData": "ডেটা ফেরত আনুন",
+  "csv": "রেকর্ড রপ্তানি (CSV)",
+  "noVoice": "এই যন্ত্রে এই ভাষার কণ্ঠ নেই। লেখা দেখাবে এবং ঘণ্টা বাজবে।",
+  "noMic": "এখানে কণ্ঠে উত্তর দেওয়া যাবে না। বড় বোতামটি চাপুন।",
+  "disclaimer": "এই অ্যাপ শুধু মনে করায় ও লিখে রাখে। এটি কোনো চিকিৎসা পরামর্শ দেয় না। ডাক্তার বা ফার্মাসিস্টের কথা মেনে চলুন।",
+  "saved": "সংরক্ষিত"
+ },
+ "say": {
+  "remind": "{name}। ওষুধ খাওয়ার সময় হয়েছে। খাওয়ার পরে \"খেয়েছি\" বলুন, অথবা বড় সবুজ বোতাম চাপুন।",
+  "remindAgain": "আবার মনে করিয়ে দিচ্ছি: {name}। ওষুধ খেয়ে \"খেয়েছি\" বলুন।",
+  "takenOk": "খুব ভালো। লিখে রাখলাম।",
+  "earlyTaken": "লিখে রাখলাম। এটা {time}-এর ওষুধ ছিল।",
+  "alreadyTaken": "আপনি {time}-এ ওষুধ খাওয়া লিখেছেন। এখন আর কোনো ওষুধ নেই।",
+  "nothingDue": "এখন কোনো ওষুধ খাওয়ার নেই।",
+  "todayStatus": "আজ {taken} বার খেয়েছেন। আরও {left} বার বাকি। {missed} বার বাদ পড়েছে।",
+  "allTaken": "হ্যাঁ, আজকের সব ওষুধ খাওয়া হয়েছে।",
+  "nextAt": "পরের ওষুধ {time}-এ: {name}।",
+  "noNext": "আজ আর কিছু নেই।",
+  "whichMeds": "আজকের ওষুধ: {list}।",
+  "didntGet": "দুঃখিত, ঠিক শুনতে পাইনি। বড় বোতামটি চাপতে পারেন।",
+  "snoozed": "ঠিক আছে। {min} মিনিট পরে আবার মনে করাব।",
+  "lowStock": "{name} প্রায় শেষ। নতুন করে আনিয়ে নিন।",
+  "familyMissed": "{who}: {time}-এর ওষুধ ({name}) খাওয়ার নিশ্চয়তা পাওয়া যায়নি।",
+  "summary": "গত {days} দিন: {taken} বার খেয়েছেন, {missed} বার বাদ ({pct}%)।",
+  "someone": "পরিবারের সদস্য",
+  "aMed": "ওষুধ",
+  "listSep": ", ",
+  "helpText": "আপনি বলতে পারেন: \"খেয়েছি\", \"আজ কি ওষুধ খেয়েছি\", \"পরেরটা কখন\", বা \"পরে\"।"
+ },
+ "intents": {
+  "taken": [
+   "খেয়েছি",
+   "খেয়ে নিয়েছি",
+   "হয়ে গেছে",
+   "খাওয়া হয়েছে"
+  ],
+  "notYet": [
+   "এখনও না",
+   "খাইনি"
+  ],
+  "snooze": [
+   "পরে",
+   "একটু পরে",
+   "দাঁড়াও"
+  ],
+  "askToday": [
+   "কি ওষুধ খেয়েছি",
+   "খেয়েছি কি",
+   "খেয়েছি তো"
+  ],
+  "askNext": [
+   "পরেরটা",
+   "কখন খাব",
+   "কটায়"
+  ],
+  "askWhich": [
+   "কোন ওষুধ",
+   "কী ওষুধ"
+  ],
+  "help": [
+   "সাহায্য",
+   "কী বলব"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: German — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["de"] = {
+ "code": "de",
+ "meta": {
+  "name": "Deutsch",
+  "english": "German",
+  "tts": "de-DE",
+  "asr": "de-DE",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Medikamenten-Erinnerung",
+  "tapToStart": "Hier tippen zum Starten",
+  "startHint": "Der Bildschirm bleibt an. Ich sage Bescheid, wenn es Zeit ist.",
+  "takenBtn": "Genommen",
+  "snoozeBtn": "In 10 Minuten erinnern",
+  "talkBtn": "Mit mir sprechen",
+  "listening": "Ich höre zu…",
+  "nextDose": "Als Nächstes",
+  "allDoneToday": "Heute alles genommen",
+  "nothingScheduled": "Noch keine Medikamente eingetragen",
+  "todayList": "Heute",
+  "statusTaken": "Genommen",
+  "statusMissed": "Vergessen",
+  "statusDue": "Jetzt",
+  "statusLater": "Später",
+  "settings": "Einstellungen",
+  "back": "Zurück",
+  "addMed": "Medikament hinzufügen",
+  "edit": "Ändern",
+  "medName": "Name des Medikaments",
+  "times": "Uhrzeiten",
+  "addTime": "Uhrzeit hinzufügen",
+  "stock": "Restliche Tabletten (optional)",
+  "lowStockAt": "Warnen, wenn noch so viele übrig sind",
+  "photo": "Foto der Packung",
+  "recordVoice": "Stimme eines Angehörigen aufnehmen",
+  "stopRec": "Aufnahme beenden",
+  "playVoice": "Abspielen",
+  "removeVoice": "Aufnahme löschen",
+  "save": "Speichern",
+  "delete": "Löschen",
+  "language": "Sprache",
+  "rate": "Sprechtempo",
+  "repeatEvery": "Wiederholen alle (Minuten)",
+  "maxRepeats": "Anzahl Wiederholungen",
+  "autoListen": "Nach jeder Erinnerung auf Antwort hören",
+  "family": "Nachricht an die Familie",
+  "familyHelp": "Wird eine Einnahme vergessen, geht über ntfy (kostenlos, Open Source) eine Nachricht an die Familie. Angehörige installieren die ntfy-App und abonnieren dasselbe Thema.",
+  "familyWho": "Angezeigter Name (z. B. Mama)",
+  "familyTopic": "Thema (ein langes geheimes Wort)",
+  "includeNames": "Medikamentennamen mitsenden",
+  "testAlert": "Testnachricht senden",
+  "shareSummary": "Wochenübersicht teilen",
+  "exportData": "Daten sichern",
+  "importData": "Daten wiederherstellen",
+  "csv": "Verlauf exportieren (CSV)",
+  "noVoice": "Dieses Gerät hat keine Stimme für diese Sprache. Der Text wird angezeigt und ein Ton erklingt.",
+  "noMic": "Spracheingabe ist hier nicht verfügbar. Bitte den großen Knopf drücken.",
+  "disclaimer": "Diese App erinnert und notiert nur. Sie gibt keinen medizinischen Rat. Folgen Sie Ihrem Arzt oder Apotheker.",
+  "saved": "Gespeichert"
+ },
+ "say": {
+  "remind": "{name}. Zeit für Ihr Medikament. Wenn Sie es genommen haben, sagen Sie „genommen“ oder drücken Sie den großen grünen Knopf.",
+  "remindAgain": "Noch einmal: {name}. Bitte einnehmen und dann „genommen“ sagen.",
+  "takenOk": "Sehr gut. Ich habe es notiert.",
+  "earlyTaken": "Notiert. Das war das Medikament für {time} Uhr.",
+  "alreadyTaken": "Sie haben Ihr Medikament schon um {time} Uhr notiert. Jetzt ist nichts weiter fällig.",
+  "nothingDue": "Gerade ist kein Medikament fällig.",
+  "todayStatus": "Heute genommen: {taken}. Noch offen: {left}. Vergessen: {missed}.",
+  "allTaken": "Ja. Heute ist alles genommen.",
+  "nextAt": "Als Nächstes um {time} Uhr: {name}.",
+  "noNext": "Heute kommt nichts mehr.",
+  "whichMeds": "Die Medikamente heute: {list}.",
+  "didntGet": "Entschuldigung, das habe ich nicht verstanden. Sie können den großen Knopf drücken.",
+  "snoozed": "In Ordnung. Ich erinnere Sie in {min} Minuten.",
+  "lowStock": "{name} geht zur Neige. Bitte rechtzeitig nachbestellen.",
+  "familyMissed": "{who}: Die Einnahme um {time} Uhr ({name}) wurde nicht bestätigt.",
+  "summary": "Letzte {days} Tage: {taken} genommen, {missed} vergessen ({pct} %).",
+  "someone": "Ihr Angehöriger",
+  "aMed": "Medikament",
+  "listSep": ", ",
+  "helpText": "Sie können sagen: „genommen“, „habe ich heute mein Medikament genommen“, „was kommt als Nächstes“ oder „später“."
+ },
+ "intents": {
+  "taken": [
+   "genommen",
+   "hab ich genommen",
+   "erledigt",
+   "fertig"
+  ],
+  "notYet": [
+   "noch nicht"
+  ],
+  "snooze": [
+   "später",
+   "warte",
+   "gleich"
+  ],
+  "askToday": [
+   "habe ich heute",
+   "hab ich heute",
+   "habe ich mein",
+   "schon genommen"
+  ],
+  "askNext": [
+   "als nächstes",
+   "nächste",
+   "wann"
+  ],
+  "askWhich": [
+   "welches medikament",
+   "welche medikamente",
+   "welche tabletten"
+  ],
+  "help": [
+   "hilfe",
+   "was kann ich sagen"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Spanish — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["es"] = {
+ "code": "es",
+ "meta": {
+  "name": "Español",
+  "english": "Spanish",
+  "tts": "es-ES",
+  "asr": "es-ES",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Recordatorio de medicinas",
+  "tapToStart": "Toque aquí para empezar",
+  "startHint": "La pantalla se queda encendida. Le hablaré cuando sea la hora.",
+  "takenBtn": "Ya la tomé",
+  "snoozeBtn": "Recordar en 10 minutos",
+  "talkBtn": "Hábleme",
+  "listening": "Escuchando…",
+  "nextDose": "Siguiente",
+  "allDoneToday": "Ya tomó todo lo de hoy",
+  "nothingScheduled": "Todavía no hay medicinas",
+  "todayList": "Hoy",
+  "statusTaken": "Tomada",
+  "statusMissed": "Olvidada",
+  "statusDue": "Ahora",
+  "statusLater": "Más tarde",
+  "settings": "Ajustes",
+  "back": "Volver",
+  "addMed": "Añadir medicina",
+  "edit": "Editar",
+  "medName": "Nombre de la medicina",
+  "times": "Horas",
+  "addTime": "Añadir hora",
+  "stock": "Pastillas que quedan (opcional)",
+  "lowStockAt": "Avisar cuando queden",
+  "photo": "Foto de la caja",
+  "recordVoice": "Grabar la voz de un familiar",
+  "stopRec": "Parar grabación",
+  "playVoice": "Reproducir",
+  "removeVoice": "Borrar grabación",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "language": "Idioma",
+  "rate": "Velocidad de la voz",
+  "repeatEvery": "Repetir cada (minutos)",
+  "maxRepeats": "Número de repeticiones",
+  "autoListen": "Escuchar la respuesta después de cada aviso",
+  "family": "Avisos a la familia",
+  "familyHelp": "Si se olvida una toma, se envía un mensaje a la familia con ntfy (gratis y de código abierto). La familia instala la app ntfy y se suscribe al mismo tema.",
+  "familyWho": "Nombre que se muestra (p. ej. Mamá)",
+  "familyTopic": "Tema (una palabra secreta larga)",
+  "includeNames": "Incluir el nombre de la medicina",
+  "testAlert": "Enviar mensaje de prueba",
+  "shareSummary": "Compartir resumen semanal",
+  "exportData": "Copia de seguridad",
+  "importData": "Restaurar datos",
+  "csv": "Exportar historial (CSV)",
+  "noVoice": "Este aparato no tiene voz para este idioma. Se mostrará el texto y sonará un aviso.",
+  "noMic": "La voz no está disponible aquí. Use el botón grande.",
+  "disclaimer": "Esta app solo recuerda y anota. No da consejos médicos. Siga las indicaciones de su médico o farmacéutico.",
+  "saved": "Guardado"
+ },
+ "say": {
+  "remind": "{name}. Es la hora de su medicina. Cuando la tome, diga \"ya\", o pulse el botón verde grande.",
+  "remindAgain": "Se lo recuerdo otra vez: {name}. Tómela y diga \"ya\".",
+  "takenOk": "Muy bien. Lo he anotado.",
+  "earlyTaken": "Anotado. Era la medicina de las {time}.",
+  "alreadyTaken": "Ya anotó su medicina a las {time}. Ahora no le toca nada más.",
+  "nothingDue": "Ahora no le toca ninguna medicina.",
+  "todayStatus": "Hoy ha tomado {taken}. Quedan {left}. Olvidadas: {missed}.",
+  "allTaken": "Sí. Ya tomó todo lo de hoy.",
+  "nextAt": "La siguiente es a las {time}: {name}.",
+  "noNext": "Hoy no queda nada más.",
+  "whichMeds": "Las medicinas de hoy: {list}.",
+  "didntGet": "Perdone, no le entendí. Puede pulsar el botón grande.",
+  "snoozed": "De acuerdo. Se lo recuerdo en {min} minutos.",
+  "lowStock": "Queda poco de {name}. Pida más, por favor.",
+  "familyMissed": "{who}: no se ha confirmado la medicina de las {time} ({name}).",
+  "summary": "Últimos {days} días: {taken} tomadas, {missed} olvidadas ({pct}%).",
+  "someone": "Su familiar",
+  "aMed": "medicina",
+  "listSep": ", ",
+  "helpText": "Puede decir: \"ya\", \"¿me tomé la medicina hoy?\", \"¿cuál es la siguiente?\", o \"luego\"."
+ },
+ "intents": {
+  "taken": [
+   "ya la tomé",
+   "ya me la tomé",
+   "ya",
+   "tomada",
+   "listo",
+   "hecho"
+  ],
+  "notYet": [
+   "todavía no",
+   "aún no"
+  ],
+  "snooze": [
+   "luego",
+   "después",
+   "espera",
+   "más tarde"
+  ],
+  "askToday": [
+   "me tomé",
+   "he tomado",
+   "tomé hoy",
+   "ya tomé hoy"
+  ],
+  "askNext": [
+   "siguiente",
+   "próxima",
+   "a qué hora"
+  ],
+  "askWhich": [
+   "qué medicina",
+   "cuál medicina",
+   "qué pastillas"
+  ],
+  "help": [
+   "ayuda",
+   "qué digo"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Persian — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["fa"] = {
+ "code": "fa",
+ "meta": {
+  "name": "فارسی",
+  "english": "Persian",
+  "tts": "fa-IR",
+  "asr": "fa-IR",
+  "dir": "rtl",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "یادآور دارو",
+  "tapToStart": "برای شروع اینجا را بزنید",
+  "startHint": "صفحه روشن می‌ماند. وقتش که برسد، با صدا یادآوری می‌کنم.",
+  "takenBtn": "خوردم",
+  "snoozeBtn": "۱۰ دقیقه دیگر یادم بینداز",
+  "talkBtn": "با من حرف بزنید",
+  "listening": "گوش می‌دهم…",
+  "nextDose": "بعدی",
+  "allDoneToday": "داروهای امروز کامل خورده شد",
+  "nothingScheduled": "هنوز دارویی اضافه نشده",
+  "todayList": "امروز",
+  "statusTaken": "خورده شد",
+  "statusMissed": "جا ماند",
+  "statusDue": "الان",
+  "statusLater": "بعداً",
+  "settings": "تنظیمات",
+  "back": "برگشت",
+  "addMed": "افزودن دارو",
+  "edit": "ویرایش",
+  "medName": "نام دارو",
+  "times": "ساعت‌ها",
+  "addTime": "افزودن ساعت",
+  "stock": "قرص‌های باقی‌مانده (اختیاری)",
+  "lowStockAt": "وقتی این‌قدر ماند خبر بده",
+  "photo": "عکس جعبه دارو",
+  "recordVoice": "ضبط صدای یکی از اعضای خانواده",
+  "stopRec": "توقف ضبط",
+  "playVoice": "پخش",
+  "removeVoice": "حذف صدا",
+  "save": "ذخیره",
+  "delete": "حذف",
+  "language": "زبان",
+  "rate": "سرعت گفتار",
+  "repeatEvery": "تکرار هر (دقیقه)",
+  "maxRepeats": "تعداد تکرار",
+  "autoListen": "بعد از هر یادآوری به پاسخ گوش بده",
+  "family": "خبر به خانواده",
+  "familyHelp": "اگر دارویی جا بماند، از طریق ntfy (رایگان و متن‌باز) پیامی به خانواده می‌رود. اعضای خانواده برنامه ntfy را نصب کنند و همان موضوع را دنبال کنند.",
+  "familyWho": "نام نمایشی (مثلاً مامان)",
+  "familyTopic": "موضوع (یک کلمه رمز بلند)",
+  "includeNames": "نام دارو را در پیام بنویس",
+  "testAlert": "ارسال پیام آزمایشی",
+  "shareSummary": "اشتراک خلاصه هفته",
+  "exportData": "پشتیبان‌گیری",
+  "importData": "بازیابی داده",
+  "csv": "خروجی سابقه (CSV)",
+  "noVoice": "این دستگاه صدای این زبان را ندارد. متن نمایش داده می‌شود و زنگ به صدا درمی‌آید.",
+  "noMic": "ورودی صوتی اینجا در دسترس نیست. لطفاً دکمه بزرگ را بزنید.",
+  "disclaimer": "این برنامه فقط یادآوری و ثبت می‌کند و هیچ توصیه پزشکی نمی‌دهد. از دستور پزشک یا داروساز پیروی کنید.",
+  "saved": "ذخیره شد"
+ },
+ "say": {
+  "remind": "{name}. وقت داروست. بعد از خوردن بگویید «خوردم»، یا دکمه بزرگ سبز را بزنید.",
+  "remindAgain": "دوباره یادآوری می‌کنم: {name}. لطفاً بخورید و بگویید «خوردم».",
+  "takenOk": "آفرین. ثبت کردم.",
+  "earlyTaken": "ثبت شد. این داروی ساعت {time} بود.",
+  "alreadyTaken": "شما خوردن دارو را ساعت {time} ثبت کرده‌اید. الان داروی دیگری نیست.",
+  "nothingDue": "الان دارویی برای خوردن نیست.",
+  "todayStatus": "امروز {taken} بار خورده‌اید. {left} بار مانده. جا مانده: {missed}.",
+  "allTaken": "بله. همه داروهای امروز را خورده‌اید.",
+  "nextAt": "بعدی ساعت {time}: {name}.",
+  "noNext": "امروز دیگر چیزی نیست.",
+  "whichMeds": "داروهای امروز: {list}.",
+  "didntGet": "ببخشید، خوب نشنیدم. می‌توانید دکمه بزرگ را بزنید.",
+  "snoozed": "باشه. {min} دقیقه دیگر دوباره یادآوری می‌کنم.",
+  "lowStock": "{name} رو به تمام شدن است. لطفاً تهیه کنید.",
+  "familyMissed": "{who}: داروی ساعت {time} ({name}) هنوز تأیید نشده است.",
+  "summary": "{days} روز گذشته: {taken} بار خورده شد، {missed} بار جا ماند ({pct}٪).",
+  "someone": "عضو خانواده",
+  "aMed": "دارو",
+  "listSep": "، ",
+  "helpText": "می‌توانید بگویید: «خوردم»، «امروز داروم را خوردم؟»، «بعدی کی است»، یا «بعداً»."
+ },
+ "intents": {
+  "taken": [
+   "خوردم",
+   "خورده‌ام",
+   "تمام شد",
+   "انجام شد"
+  ],
+  "notYet": [
+   "هنوز نه",
+   "نخوردم"
+  ],
+  "snooze": [
+   "بعدا",
+   "بعداً",
+   "صبر کن"
+  ],
+  "askToday": [
+   "داروم را خوردم",
+   "آیا خوردم"
+  ],
+  "askNext": [
+   "بعدی",
+   "کی",
+   "ساعت چند"
+  ],
+  "askWhich": [
+   "چه دارویی",
+   "کدام دارو"
+  ],
+  "help": [
+   "کمک",
+   "چی بگم"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: French — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["fr"] = {
+ "code": "fr",
+ "meta": {
+  "name": "Français",
+  "english": "French",
+  "tts": "fr-FR",
+  "asr": "fr-FR",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Rappel de médicaments",
+  "tapToStart": "Touchez ici pour commencer",
+  "startHint": "L'écran reste allumé. Je parlerai quand ce sera l'heure.",
+  "takenBtn": "Je l'ai pris",
+  "snoozeBtn": "Me rappeler dans 10 minutes",
+  "talkBtn": "Parlez-moi",
+  "listening": "Je vous écoute…",
+  "nextDose": "Prochain",
+  "allDoneToday": "Tout est pris pour aujourd'hui",
+  "nothingScheduled": "Aucun médicament pour le moment",
+  "todayList": "Aujourd'hui",
+  "statusTaken": "Pris",
+  "statusMissed": "Oublié",
+  "statusDue": "Maintenant",
+  "statusLater": "Plus tard",
+  "settings": "Réglages",
+  "back": "Retour",
+  "addMed": "Ajouter un médicament",
+  "edit": "Modifier",
+  "medName": "Nom du médicament",
+  "times": "Heures",
+  "addTime": "Ajouter une heure",
+  "stock": "Comprimés restants (facultatif)",
+  "lowStockAt": "Prévenir quand il en reste",
+  "photo": "Photo de la boîte",
+  "recordVoice": "Enregistrer la voix d'un proche",
+  "stopRec": "Arrêter l'enregistrement",
+  "playVoice": "Écouter",
+  "removeVoice": "Supprimer l'enregistrement",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "language": "Langue",
+  "rate": "Vitesse de la voix",
+  "repeatEvery": "Répéter toutes les (minutes)",
+  "maxRepeats": "Nombre de répétitions",
+  "autoListen": "Écouter la réponse après chaque rappel",
+  "family": "Alerte à la famille",
+  "familyHelp": "Si une prise est oubliée, un message est envoyé à la famille via ntfy (gratuit et libre). Les proches installent l'app ntfy et s'abonnent au même sujet.",
+  "familyWho": "Nom affiché (ex. Maman)",
+  "familyTopic": "Sujet (un long mot secret)",
+  "includeNames": "Mettre le nom du médicament",
+  "testAlert": "Envoyer un message test",
+  "shareSummary": "Partager le bilan de la semaine",
+  "exportData": "Sauvegarder",
+  "importData": "Restaurer",
+  "csv": "Exporter l'historique (CSV)",
+  "noVoice": "Cet appareil n'a pas de voix pour cette langue. Le texte s'affiche et une sonnerie retentit.",
+  "noMic": "La voix n'est pas disponible ici. Utilisez le grand bouton.",
+  "disclaimer": "Cette appli rappelle et note seulement. Elle ne donne aucun conseil médical. Suivez les indications de votre médecin ou pharmacien.",
+  "saved": "Enregistré"
+ },
+ "say": {
+  "remind": "{name}. C'est l'heure de votre médicament. Quand vous l'avez pris, dites « c'est pris », ou appuyez sur le grand bouton vert.",
+  "remindAgain": "Je vous le rappelle : {name}. Prenez-le, puis dites « c'est pris ».",
+  "takenOk": "Très bien. C'est noté.",
+  "earlyTaken": "C'est noté. C'était le médicament de {time}.",
+  "alreadyTaken": "Vous avez déjà noté votre médicament à {time}. Il n'y a rien d'autre maintenant.",
+  "nothingDue": "Il n'y a pas de médicament à prendre maintenant.",
+  "todayStatus": "Aujourd'hui, vous en avez pris {taken}. Il en reste {left}. Oubliés : {missed}.",
+  "allTaken": "Oui. Tout est pris pour aujourd'hui.",
+  "nextAt": "Le prochain est à {time} : {name}.",
+  "noNext": "Il n'y a plus rien aujourd'hui.",
+  "whichMeds": "Les médicaments d'aujourd'hui : {list}.",
+  "didntGet": "Pardon, je n'ai pas compris. Vous pouvez appuyer sur le grand bouton.",
+  "snoozed": "Entendu. Je vous le rappelle dans {min} minutes.",
+  "lowStock": "Il ne reste presque plus de {name}. Pensez à en redemander.",
+  "familyMissed": "{who} : la prise de {time} ({name}) n'a pas été confirmée.",
+  "summary": "{days} derniers jours : {taken} pris, {missed} oubliés ({pct} %).",
+  "someone": "Votre proche",
+  "aMed": "médicament",
+  "listSep": ", ",
+  "helpText": "Vous pouvez dire : « c'est pris », « est-ce que j'ai pris mon médicament », « c'est quoi le prochain », ou « plus tard »."
+ },
+ "intents": {
+  "taken": [
+   "c'est pris",
+   "je l'ai pris",
+   "je l'ai prise",
+   "pris",
+   "fait",
+   "c'est fait"
+  ],
+  "notYet": [
+   "pas encore"
+  ],
+  "snooze": [
+   "plus tard",
+   "attends",
+   "tout à l'heure"
+  ],
+  "askToday": [
+   "est-ce que j'ai pris",
+   "j'ai pris mon médicament aujourd'hui",
+   "ai-je pris"
+  ],
+  "askNext": [
+   "prochain",
+   "à quelle heure"
+  ],
+  "askWhich": [
+   "quel médicament",
+   "quels médicaments"
+  ],
+  "help": [
+   "aide",
+   "qu'est-ce que je dis"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Hindi — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["hi"] = {
+ "code": "hi",
+ "meta": {
+  "name": "हिन्दी",
+  "english": "Hindi",
+  "tts": "hi-IN",
+  "asr": "hi-IN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "दवा की याद",
+  "tapToStart": "शुरू करने के लिए यहाँ दबाएँ",
+  "startHint": "स्क्रीन चालू रहेगी। समय होने पर मैं बोलकर याद दिलाऊँगा।",
+  "takenBtn": "मैंने ले ली",
+  "snoozeBtn": "10 मिनट बाद याद दिलाएँ",
+  "talkBtn": "मुझसे बात करें",
+  "listening": "सुन रहा हूँ…",
+  "nextDose": "अगली",
+  "allDoneToday": "आज की सारी दवा ले ली",
+  "nothingScheduled": "अभी कोई दवा नहीं जोड़ी गई",
+  "todayList": "आज",
+  "statusTaken": "ली",
+  "statusMissed": "छूटी",
+  "statusDue": "अभी",
+  "statusLater": "बाद में",
+  "settings": "सेटिंग",
+  "back": "वापस",
+  "addMed": "दवा जोड़ें",
+  "edit": "बदलें",
+  "medName": "दवा का नाम",
+  "times": "समय",
+  "addTime": "समय जोड़ें",
+  "stock": "बची गोलियाँ (वैकल्पिक)",
+  "lowStockAt": "इतनी बचें तो बताएँ",
+  "photo": "दवा के डिब्बे की फ़ोटो",
+  "recordVoice": "परिवार की आवाज़ रिकॉर्ड करें",
+  "stopRec": "रिकॉर्डिंग रोकें",
+  "playVoice": "चलाएँ",
+  "removeVoice": "रिकॉर्डिंग हटाएँ",
+  "save": "सहेजें",
+  "delete": "हटाएँ",
+  "language": "भाषा",
+  "rate": "बोलने की गति",
+  "repeatEvery": "हर कितने मिनट में दोहराएँ",
+  "maxRepeats": "कितनी बार दोहराएँ",
+  "autoListen": "हर याद के बाद जवाब सुनें",
+  "family": "परिवार को सूचना",
+  "familyHelp": "दवा छूटने पर ntfy (मुफ़्त, ओपन सोर्स) से परिवार को संदेश जाएगा। परिवार वाले ntfy ऐप डालकर वही टॉपिक सब्सक्राइब करें।",
+  "familyWho": "दिखाने वाला नाम (जैसे माँ)",
+  "familyTopic": "टॉपिक (लंबा गुप्त शब्द)",
+  "includeNames": "संदेश में दवा का नाम लिखें",
+  "testAlert": "परीक्षण संदेश भेजें",
+  "shareSummary": "हफ़्ते का सार भेजें",
+  "exportData": "डेटा बैकअप",
+  "importData": "डेटा वापस लाएँ",
+  "csv": "रिकॉर्ड निर्यात (CSV)",
+  "noVoice": "इस डिवाइस में इस भाषा की आवाज़ नहीं है। लिखा हुआ दिखेगा और घंटी बजेगी।",
+  "noMic": "यहाँ आवाज़ से जवाब नहीं हो सकता। कृपया बड़ा बटन दबाएँ।",
+  "disclaimer": "यह ऐप सिर्फ़ याद दिलाता और लिखता है। यह कोई चिकित्सा सलाह नहीं देता। डॉक्टर या फ़ार्मासिस्ट की बात मानें।",
+  "saved": "सहेजा गया"
+ },
+ "say": {
+  "remind": "{name}। दवा का समय हो गया है। दवा लेने के बाद \"ले ली\" बोलें, या बड़ा हरा बटन दबाएँ।",
+  "remindAgain": "फिर से याद दिला रहा हूँ: {name}। दवा लेकर \"ले ली\" बोलें।",
+  "takenOk": "बहुत अच्छा। मैंने लिख लिया।",
+  "earlyTaken": "लिख लिया। यह {time} बजे वाली दवा थी।",
+  "alreadyTaken": "आप {time} बजे दवा ले चुके हैं। अभी और कोई दवा नहीं है।",
+  "nothingDue": "अभी कोई दवा नहीं लेनी है।",
+  "todayStatus": "आज आपने {taken} बार दवा ली। {left} बार और बाकी है। {missed} बार छूटी।",
+  "allTaken": "हाँ, आज की सारी दवा ले ली है।",
+  "nextAt": "अगली दवा {time} बजे: {name}।",
+  "noNext": "आज और कुछ नहीं है।",
+  "whichMeds": "आज की दवाएँ: {list}।",
+  "didntGet": "माफ़ कीजिए, ठीक से सुनाई नहीं दिया। आप बड़ा बटन दबा सकते हैं।",
+  "snoozed": "ठीक है। {min} मिनट बाद फिर याद दिलाऊँगा।",
+  "lowStock": "{name} खत्म होने वाली है। कृपया और मँगवा लें।",
+  "familyMissed": "{who}: {time} बजे की दवा ({name}) लेने की पुष्टि नहीं हुई।",
+  "summary": "पिछले {days} दिन: {taken} बार ली, {missed} बार छूटी ({pct}%)।",
+  "someone": "परिवार का सदस्य",
+  "aMed": "दवा",
+  "listSep": ", ",
+  "helpText": "आप बोल सकते हैं: \"ले ली\", \"क्या मैंने आज दवा ली\", \"अगली दवा कब\", या \"बाद में\"।"
+ },
+ "intents": {
+  "taken": [
+   "ले ली",
+   "ले लिया",
+   "खा ली",
+   "खा लिया",
+   "हो गया",
+   "ले चुका",
+   "ले चुकी"
+  ],
+  "notYet": [
+   "अभी नहीं",
+   "नहीं ली"
+  ],
+  "snooze": [
+   "बाद में",
+   "रुको",
+   "थोड़ी देर"
+  ],
+  "askToday": [
+   "क्या मैंने",
+   "दवा ली क्या",
+   "ली या नहीं"
+  ],
+  "askNext": [
+   "अगली",
+   "कब लेनी",
+   "कितने बजे"
+  ],
+  "askWhich": [
+   "कौन सी दवा",
+   "कौनसी दवा"
+  ],
+  "help": [
+   "मदद",
+   "क्या बोलूँ"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Indonesian — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["id"] = {
+ "code": "id",
+ "meta": {
+  "name": "Bahasa Indonesia",
+  "english": "Indonesian",
+  "tts": "id-ID",
+  "asr": "id-ID",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Pengingat obat",
+  "tapToStart": "Ketuk di sini untuk mulai",
+  "startHint": "Layar akan tetap menyala. Saya akan bicara saat waktunya tiba.",
+  "takenBtn": "Sudah saya minum",
+  "snoozeBtn": "Ingatkan lagi 10 menit",
+  "talkBtn": "Bicara dengan saya",
+  "listening": "Mendengarkan…",
+  "nextDose": "Berikutnya",
+  "allDoneToday": "Semua obat hari ini sudah diminum",
+  "nothingScheduled": "Belum ada obat yang diatur",
+  "todayList": "Hari ini",
+  "statusTaken": "Sudah",
+  "statusMissed": "Terlewat",
+  "statusDue": "Sekarang",
+  "statusLater": "Nanti",
+  "settings": "Pengaturan",
+  "back": "Kembali",
+  "addMed": "Tambah obat",
+  "edit": "Ubah",
+  "medName": "Nama obat",
+  "times": "Jam minum",
+  "addTime": "Tambah jam",
+  "stock": "Sisa tablet (opsional)",
+  "lowStockAt": "Ingatkan bila tersisa",
+  "photo": "Foto kotak obat",
+  "recordVoice": "Rekam suara keluarga",
+  "stopRec": "Berhenti merekam",
+  "playVoice": "Putar",
+  "removeVoice": "Hapus rekaman",
+  "save": "Simpan",
+  "delete": "Hapus",
+  "language": "Bahasa",
+  "rate": "Kecepatan bicara",
+  "repeatEvery": "Ulangi setiap (menit)",
+  "maxRepeats": "Jumlah pengulangan",
+  "autoListen": "Dengarkan jawaban setelah setiap pengingat",
+  "family": "Pemberitahuan keluarga",
+  "familyHelp": "Jika obat terlewat, pesan dikirim ke keluarga lewat ntfy (gratis, sumber terbuka). Keluarga memasang aplikasi ntfy dan berlangganan topik yang sama.",
+  "familyWho": "Nama panggilan (mis. Ibu)",
+  "familyTopic": "Topik (kata rahasia yang panjang)",
+  "includeNames": "Sertakan nama obat dalam pesan",
+  "testAlert": "Kirim pesan uji",
+  "shareSummary": "Bagikan ringkasan mingguan",
+  "exportData": "Cadangkan data",
+  "importData": "Pulihkan data",
+  "csv": "Ekspor riwayat (CSV)",
+  "noVoice": "Perangkat ini tidak punya suara untuk bahasa ini. Teks tetap tampil dan bel akan berbunyi.",
+  "noMic": "Input suara tidak tersedia. Silakan tekan tombol besar.",
+  "disclaimer": "Aplikasi ini hanya mengingatkan dan mencatat. Tidak memberi nasihat medis. Ikuti petunjuk dokter atau apoteker.",
+  "saved": "Tersimpan"
+ },
+ "say": {
+  "remind": "{name}. Waktunya minum obat. Setelah diminum, katakan \"sudah\", atau tekan tombol hijau besar.",
+  "remindAgain": "Pengingat lagi: {name}. Silakan diminum, lalu katakan \"sudah\".",
+  "takenOk": "Bagus. Sudah saya catat.",
+  "earlyTaken": "Sudah dicatat. Itu obat untuk jam {time}.",
+  "alreadyTaken": "Anda sudah mencatat minum obat pada jam {time}. Tidak ada obat lain sekarang.",
+  "nothingDue": "Tidak ada obat yang perlu diminum sekarang.",
+  "todayStatus": "Hari ini sudah {taken} kali. Masih {left} kali lagi. Terlewat {missed} kali.",
+  "allTaken": "Sudah. Semua obat hari ini sudah diminum.",
+  "nextAt": "Berikutnya jam {time}: {name}.",
+  "noNext": "Tidak ada lagi untuk hari ini.",
+  "whichMeds": "Obat hari ini: {list}.",
+  "didntGet": "Maaf, saya kurang jelas mendengar. Anda bisa menekan tombol besar.",
+  "snoozed": "Baik. Saya ingatkan lagi dalam {min} menit.",
+  "lowStock": "{name} hampir habis. Silakan beli atau minta resep lagi.",
+  "familyMissed": "{who}: obat jam {time} ({name}) belum dikonfirmasi diminum.",
+  "summary": "{days} hari terakhir: {taken} kali diminum, {missed} kali terlewat ({pct}%).",
+  "someone": "Anggota keluarga",
+  "aMed": "obat",
+  "listSep": ", ",
+  "helpText": "Anda bisa bilang: \"sudah\", \"apakah saya sudah minum obat\", \"obat berikutnya kapan\", atau \"nanti\"."
+ },
+ "intents": {
+  "taken": [
+   "sudah minum",
+   "sudah",
+   "udah",
+   "selesai",
+   "sudah diminum"
+  ],
+  "notYet": [
+   "belum"
+  ],
+  "snooze": [
+   "nanti",
+   "tunggu",
+   "sebentar lagi"
+  ],
+  "askToday": [
+   "sudah minum belum",
+   "apakah saya sudah",
+   "udah minum belum"
+  ],
+  "askNext": [
+   "berikutnya",
+   "jam berapa",
+   "kapan lagi"
+  ],
+  "askWhich": [
+   "obat apa",
+   "obat yang mana"
+  ],
+  "help": [
+   "bantuan",
+   "tolong"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Italian — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["it"] = {
+ "code": "it",
+ "meta": {
+  "name": "Italiano",
+  "english": "Italian",
+  "tts": "it-IT",
+  "asr": "it-IT",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Promemoria medicine",
+  "tapToStart": "Tocca qui per iniziare",
+  "startHint": "Lo schermo resta acceso. Parlerò quando sarà l'ora.",
+  "takenBtn": "L'ho presa",
+  "snoozeBtn": "Ricordamelo tra 10 minuti",
+  "talkBtn": "Parla con me",
+  "listening": "Ti ascolto…",
+  "nextDose": "Prossima",
+  "allDoneToday": "Hai preso tutto per oggi",
+  "nothingScheduled": "Nessuna medicina inserita",
+  "todayList": "Oggi",
+  "statusTaken": "Presa",
+  "statusMissed": "Saltata",
+  "statusDue": "Adesso",
+  "statusLater": "Più tardi",
+  "settings": "Impostazioni",
+  "back": "Indietro",
+  "addMed": "Aggiungi medicina",
+  "edit": "Modifica",
+  "medName": "Nome della medicina",
+  "times": "Orari",
+  "addTime": "Aggiungi orario",
+  "stock": "Compresse rimaste (facoltativo)",
+  "lowStockAt": "Avvisa quando ne restano",
+  "photo": "Foto della scatola",
+  "recordVoice": "Registra la voce di un familiare",
+  "stopRec": "Ferma registrazione",
+  "playVoice": "Ascolta",
+  "removeVoice": "Elimina registrazione",
+  "save": "Salva",
+  "delete": "Elimina",
+  "language": "Lingua",
+  "rate": "Velocità della voce",
+  "repeatEvery": "Ripeti ogni (minuti)",
+  "maxRepeats": "Numero di ripetizioni",
+  "autoListen": "Ascolta la risposta dopo ogni promemoria",
+  "family": "Avviso alla famiglia",
+  "familyHelp": "Se una dose viene saltata, un messaggio arriva alla famiglia tramite ntfy (gratuito e open source). I familiari installano l'app ntfy e si iscrivono allo stesso argomento.",
+  "familyWho": "Nome mostrato (es. Mamma)",
+  "familyTopic": "Argomento (una lunga parola segreta)",
+  "includeNames": "Includi il nome della medicina",
+  "testAlert": "Invia messaggio di prova",
+  "shareSummary": "Condividi il riepilogo settimanale",
+  "exportData": "Backup dei dati",
+  "importData": "Ripristina dati",
+  "csv": "Esporta storico (CSV)",
+  "noVoice": "Questo dispositivo non ha una voce per questa lingua. Il testo resta visibile e suona un avviso.",
+  "noMic": "La voce non è disponibile qui. Usa il pulsante grande.",
+  "disclaimer": "Questa app ricorda e registra soltanto. Non dà consigli medici. Segui le indicazioni del medico o del farmacista.",
+  "saved": "Salvato"
+ },
+ "say": {
+  "remind": "{name}. È l'ora della medicina. Quando l'hai presa, di' « presa », oppure premi il grande pulsante verde.",
+  "remindAgain": "Te lo ricordo di nuovo: {name}. Prendila e poi di' « presa ».",
+  "takenOk": "Bravo. L'ho segnato.",
+  "earlyTaken": "Segnato. Era la medicina delle {time}.",
+  "alreadyTaken": "Hai già segnato la medicina alle {time}. Adesso non c'è altro.",
+  "nothingDue": "Adesso non c'è nessuna medicina da prendere.",
+  "todayStatus": "Oggi ne hai prese {taken}. Ne mancano {left}. Saltate: {missed}.",
+  "allTaken": "Sì. Hai preso tutto per oggi.",
+  "nextAt": "La prossima è alle {time}: {name}.",
+  "noNext": "Per oggi non c'è altro.",
+  "whichMeds": "Le medicine di oggi: {list}.",
+  "didntGet": "Scusa, non ho capito. Puoi premere il pulsante grande.",
+  "snoozed": "Va bene. Te lo ricordo tra {min} minuti.",
+  "lowStock": "{name} sta per finire. Ricordati di riordinarla.",
+  "familyMissed": "{who}: la medicina delle {time} ({name}) non è stata confermata.",
+  "summary": "Ultimi {days} giorni: {taken} prese, {missed} saltate ({pct}%).",
+  "someone": "Il tuo familiare",
+  "aMed": "medicina",
+  "listSep": ", ",
+  "helpText": "Puoi dire: « presa », « ho preso la medicina oggi? », « qual è la prossima? », oppure « dopo »."
+ },
+ "intents": {
+  "taken": [
+   "l'ho presa",
+   "presa",
+   "preso",
+   "fatto",
+   "fatta"
+  ],
+  "notYet": [
+   "non ancora"
+  ],
+  "snooze": [
+   "dopo",
+   "più tardi",
+   "aspetta"
+  ],
+  "askToday": [
+   "ho preso la medicina",
+   "ho già preso",
+   "ho preso oggi"
+  ],
+  "askNext": [
+   "prossima",
+   "a che ora"
+  ],
+  "askWhich": [
+   "quale medicina",
+   "quali medicine"
+  ],
+  "help": [
+   "aiuto",
+   "cosa posso dire"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Japanese — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["ja"] = {
+ "code": "ja",
+ "meta": {
+  "name": "日本語",
+  "english": "Japanese",
+  "tts": "ja-JP",
+  "asr": "ja-JP",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "お薬リマインダー",
+  "tapToStart": "ここを押して始める",
+  "startHint": "画面はつけたままにします。時間になったら声でお知らせします。",
+  "takenBtn": "飲みました",
+  "snoozeBtn": "10分後にもう一度",
+  "talkBtn": "話しかける",
+  "listening": "聞いています…",
+  "nextDose": "次",
+  "allDoneToday": "今日のお薬はすべて飲みました",
+  "nothingScheduled": "まだお薬が登録されていません",
+  "todayList": "今日",
+  "statusTaken": "済み",
+  "statusMissed": "飲み忘れ",
+  "statusDue": "今",
+  "statusLater": "あとで",
+  "settings": "設定",
+  "back": "戻る",
+  "addMed": "お薬を追加",
+  "edit": "変更",
+  "medName": "お薬の名前",
+  "times": "時間",
+  "addTime": "時間を追加",
+  "stock": "残りの錠数（任意）",
+  "lowStockAt": "残りがこの数になったら知らせる",
+  "photo": "お薬の箱の写真",
+  "recordVoice": "家族の声を録音",
+  "stopRec": "録音を止める",
+  "playVoice": "再生",
+  "removeVoice": "録音を削除",
+  "save": "保存",
+  "delete": "削除",
+  "language": "言語",
+  "rate": "話す速さ",
+  "repeatEvery": "繰り返す間隔（分）",
+  "maxRepeats": "繰り返す回数",
+  "autoListen": "お知らせのあと返事を聞く",
+  "family": "家族への通知",
+  "familyHelp": "飲み忘れたときは ntfy（無料・オープンソース）で家族に通知します。家族は ntfy アプリを入れて同じトピックを購読してください。",
+  "familyWho": "表示する呼び名（例：お母さん）",
+  "familyTopic": "トピック（推測されにくい長い言葉）",
+  "includeNames": "通知にお薬の名前を入れる",
+  "testAlert": "テスト通知を送る",
+  "shareSummary": "1週間のまとめを共有",
+  "exportData": "データをバックアップ",
+  "importData": "データを復元",
+  "csv": "記録を書き出す（CSV）",
+  "noVoice": "この端末にはこの言語の音声がありません。文字を表示し、チャイムを鳴らします。",
+  "noMic": "ここでは音声入力が使えません。大きなボタンを押してください。",
+  "disclaimer": "このアプリはお知らせと記録だけを行います。医学的な助言はしません。医師や薬剤師の指示に従ってください。",
+  "saved": "保存しました"
+ },
+ "say": {
+  "remind": "{name}。お薬の時間です。飲んだら「飲んだ」と言うか、緑の大きなボタンを押してください。",
+  "remindAgain": "もう一度お知らせします。{name}。飲んだら「飲んだ」と言ってください。",
+  "takenOk": "はい、記録しました。",
+  "earlyTaken": "記録しました。{time}のお薬です。",
+  "alreadyTaken": "{time}にお薬を飲んだと記録済みです。今は飲むお薬はありません。",
+  "nothingDue": "今は飲むお薬はありません。",
+  "todayStatus": "今日は{taken}回飲みました。あと{left}回あります。飲み忘れは{missed}回です。",
+  "allTaken": "はい、今日のお薬はすべて飲みました。",
+  "nextAt": "次は{time}、{name}です。",
+  "noNext": "今日はもうありません。",
+  "whichMeds": "今日のお薬は、{list}です。",
+  "didntGet": "すみません、よく聞き取れませんでした。大きなボタンも使えます。",
+  "snoozed": "わかりました。{min}分後にもう一度お知らせします。",
+  "lowStock": "{name}が残り少なくなりました。早めにもらってください。",
+  "familyMissed": "{who}：{time}のお薬（{name}）の服用がまだ確認できていません。",
+  "summary": "この{days}日間：飲んだ{taken}回、飲み忘れ{missed}回（{pct}%）。",
+  "someone": "ご家族",
+  "aMed": "お薬",
+  "listSep": "、",
+  "helpText": "「飲んだ」「今日お薬飲んだ？」「次はいつ？」「あとで」と話しかけてください。"
+ },
+ "intents": {
+  "taken": [
+   "飲んだ",
+   "のんだ",
+   "飲みました",
+   "のみました",
+   "飲んだよ"
+  ],
+  "notYet": [
+   "まだ"
+  ],
+  "snooze": [
+   "あとで",
+   "後で",
+   "ちょっと待って"
+  ],
+  "askToday": [
+   "飲んだっけ",
+   "飲んだか",
+   "飲みましたか",
+   "のんだっけ"
+  ],
+  "askNext": [
+   "次は",
+   "次の",
+   "何時"
+  ],
+  "askWhich": [
+   "何の薬",
+   "どの薬",
+   "どれを飲む"
+  ],
+  "help": [
+   "ヘルプ",
+   "何て言えば"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Korean — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["ko"] = {
+ "code": "ko",
+ "meta": {
+  "name": "한국어",
+  "english": "Korean",
+  "tts": "ko-KR",
+  "asr": "ko-KR",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "약 복용 알림",
+  "tapToStart": "여기를 눌러 시작하세요",
+  "startHint": "화면은 켜진 채로 있어요. 시간이 되면 소리로 알려 드릴게요.",
+  "takenBtn": "먹었어요",
+  "snoozeBtn": "10분 뒤에 다시 알림",
+  "talkBtn": "말로 하기",
+  "listening": "듣고 있어요…",
+  "nextDose": "다음",
+  "allDoneToday": "오늘 약을 모두 드셨어요",
+  "nothingScheduled": "아직 등록된 약이 없어요",
+  "todayList": "오늘",
+  "statusTaken": "복용",
+  "statusMissed": "놓침",
+  "statusDue": "지금",
+  "statusLater": "나중",
+  "settings": "설정",
+  "back": "뒤로",
+  "addMed": "약 추가",
+  "edit": "수정",
+  "medName": "약 이름",
+  "times": "시간",
+  "addTime": "시간 추가",
+  "stock": "남은 알약 수(선택)",
+  "lowStockAt": "이만큼 남으면 알림",
+  "photo": "약 상자 사진",
+  "recordVoice": "가족 목소리 녹음",
+  "stopRec": "녹음 멈춤",
+  "playVoice": "재생",
+  "removeVoice": "녹음 삭제",
+  "save": "저장",
+  "delete": "삭제",
+  "language": "언어",
+  "rate": "말하는 속도",
+  "repeatEvery": "다시 알림 간격(분)",
+  "maxRepeats": "다시 알림 횟수",
+  "autoListen": "알림 뒤에 대답 듣기",
+  "family": "가족 알림",
+  "familyHelp": "약을 놓치면 ntfy(무료, 오픈 소스)로 가족에게 메시지를 보내요. 가족은 ntfy 앱을 설치하고 같은 주제를 구독하면 돼요.",
+  "familyWho": "표시할 호칭(예: 엄마)",
+  "familyTopic": "주제(추측하기 어려운 긴 단어)",
+  "includeNames": "메시지에 약 이름 넣기",
+  "testAlert": "테스트 메시지 보내기",
+  "shareSummary": "한 주 요약 공유",
+  "exportData": "데이터 백업",
+  "importData": "데이터 복원",
+  "csv": "기록 내보내기(CSV)",
+  "noVoice": "이 기기에는 이 언어 음성이 없어요. 글자를 보여 주고 알림음을 울려요.",
+  "noMic": "여기서는 음성 입력을 쓸 수 없어요. 큰 버튼을 눌러 주세요.",
+  "disclaimer": "이 앱은 알려 주고 기록만 해요. 의학적 조언은 하지 않아요. 의사나 약사의 지시를 따르세요.",
+  "saved": "저장했어요"
+ },
+ "say": {
+  "remind": "{name}. 약 드실 시간이에요. 드신 뒤에 \"먹었어\"라고 말하거나 초록색 큰 버튼을 눌러 주세요.",
+  "remindAgain": "다시 알려 드려요. {name}. 드시고 \"먹었어\"라고 말해 주세요.",
+  "takenOk": "잘하셨어요. 기록했어요.",
+  "earlyTaken": "기록했어요. {time} 약이에요.",
+  "alreadyTaken": "{time}에 약 드신 걸로 이미 기록돼 있어요. 지금은 드실 약이 없어요.",
+  "nothingDue": "지금은 드실 약이 없어요.",
+  "todayStatus": "오늘 {taken}번 드셨고, {left}번 남았어요. 놓친 건 {missed}번이에요.",
+  "allTaken": "네, 오늘 약을 모두 드셨어요.",
+  "nextAt": "다음은 {time}, {name}이에요.",
+  "noNext": "오늘은 더 없어요.",
+  "whichMeds": "오늘 드실 약은 {list}이에요.",
+  "didntGet": "죄송해요, 잘 못 들었어요. 큰 버튼을 눌러도 돼요.",
+  "snoozed": "알겠어요. {min}분 뒤에 다시 알려 드릴게요.",
+  "lowStock": "{name}이 거의 떨어졌어요. 미리 처방받으세요.",
+  "familyMissed": "{who}: {time} 약({name}) 복용이 아직 확인되지 않았어요.",
+  "summary": "최근 {days}일: {taken}번 복용, {missed}번 놓침({pct}%).",
+  "someone": "가족",
+  "aMed": "약",
+  "listSep": ", ",
+  "helpText": "\"먹었어\", \"오늘 약 먹었어?\", \"다음은 언제야?\", \"이따가\"라고 말해 보세요."
+ },
+ "intents": {
+  "taken": [
+   "먹었어",
+   "먹었어요",
+   "먹었다",
+   "다 먹었",
+   "복용했"
+  ],
+  "notYet": [
+   "아직"
+  ],
+  "snooze": [
+   "이따가",
+   "나중에",
+   "잠깐만"
+  ],
+  "askToday": [
+   "먹었나",
+   "먹었는지",
+   "약 먹었니"
+  ],
+  "askNext": [
+   "다음",
+   "몇 시"
+  ],
+  "askWhich": [
+   "무슨 약",
+   "어떤 약"
+  ],
+  "help": [
+   "도움말",
+   "뭐라고 해"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Marathi — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["mr"] = {
+ "code": "mr",
+ "meta": {
+  "name": "मराठी",
+  "english": "Marathi",
+  "tts": "mr-IN",
+  "asr": "mr-IN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "औषधाची आठवण",
+  "tapToStart": "सुरू करण्यासाठी इथे दाबा",
+  "startHint": "स्क्रीन चालू राहील. वेळ झाली की मी बोलून आठवण करीन.",
+  "takenBtn": "घेतलं",
+  "snoozeBtn": "10 मिनिटांनी पुन्हा आठवण",
+  "talkBtn": "माझ्याशी बोला",
+  "listening": "ऐकत आहे…",
+  "nextDose": "पुढचं",
+  "allDoneToday": "आजची सगळी औषधं घेतली",
+  "nothingScheduled": "अजून औषध जोडलेलं नाही",
+  "todayList": "आज",
+  "statusTaken": "घेतलं",
+  "statusMissed": "राहिलं",
+  "statusDue": "आता",
+  "statusLater": "नंतर",
+  "settings": "सेटिंग्ज",
+  "back": "मागे",
+  "addMed": "औषध जोडा",
+  "edit": "बदला",
+  "medName": "औषधाचं नाव",
+  "times": "वेळा",
+  "addTime": "वेळ जोडा",
+  "stock": "उरलेल्या गोळ्या (ऐच्छिक)",
+  "lowStockAt": "इतक्या उरल्या की सांगा",
+  "photo": "औषधाच्या खोक्याचा फोटो",
+  "recordVoice": "घरच्यांचा आवाज रेकॉर्ड करा",
+  "stopRec": "रेकॉर्डिंग थांबवा",
+  "playVoice": "ऐका",
+  "removeVoice": "रेकॉर्डिंग काढा",
+  "save": "जतन करा",
+  "delete": "काढून टाका",
+  "language": "भाषा",
+  "rate": "बोलण्याचा वेग",
+  "repeatEvery": "किती मिनिटांनी पुन्हा",
+  "maxRepeats": "किती वेळा पुन्हा",
+  "autoListen": "प्रत्येक आठवणीनंतर उत्तर ऐका",
+  "family": "घरच्यांना सूचना",
+  "familyHelp": "औषध राहिलं तर ntfy (मोफत, ओपन सोर्स) द्वारे घरच्यांना संदेश जाईल. घरच्यांनी ntfy अ‍ॅप घेऊन तोच विषय सबस्क्राइब करावा.",
+  "familyWho": "दाखवायचं नाव (उदा. आई)",
+  "familyTopic": "विषय (लांब गुप्त शब्द)",
+  "includeNames": "संदेशात औषधाचं नाव लिहा",
+  "testAlert": "चाचणी संदेश पाठवा",
+  "shareSummary": "आठवड्याचा सारांश पाठवा",
+  "exportData": "डेटा बॅकअप",
+  "importData": "डेटा परत आणा",
+  "csv": "नोंदी निर्यात करा (CSV)",
+  "noVoice": "या उपकरणात या भाषेचा आवाज नाही. मजकूर दिसेल आणि घंटा वाजेल.",
+  "noMic": "इथे आवाजाने उत्तर देता येत नाही. मोठं बटण दाबा.",
+  "disclaimer": "हे अ‍ॅप फक्त आठवण करतं आणि नोंद ठेवतं. कोणताही वैद्यकीय सल्ला देत नाही. डॉक्टर किंवा फार्मासिस्टच्या सांगण्याप्रमाणे करा.",
+  "saved": "जतन झालं"
+ },
+ "say": {
+  "remind": "{name}. औषधाची वेळ झाली. घेतल्यावर \"घेतलं\" म्हणा, किंवा मोठं हिरवं बटण दाबा.",
+  "remindAgain": "पुन्हा आठवण करतो: {name}. औषध घेऊन \"घेतलं\" म्हणा.",
+  "takenOk": "छान. नोंद केली.",
+  "earlyTaken": "नोंद केली. हे {time} वाजताचं औषध होतं.",
+  "alreadyTaken": "तुम्ही {time} वाजता औषध घेतल्याची नोंद आहे. आता दुसरं औषध नाही.",
+  "nothingDue": "आता कोणतंही औषध घ्यायचं नाही.",
+  "todayStatus": "आज {taken} वेळा घेतलं. अजून {left} वेळा बाकी. राहिलं {missed}.",
+  "allTaken": "हो. आजची सगळी औषधं घेतली.",
+  "nextAt": "पुढचं {time} वाजता: {name}.",
+  "noNext": "आज आणखी काही नाही.",
+  "whichMeds": "आजची औषधं: {list}.",
+  "didntGet": "माफ करा, नीट ऐकू आलं नाही. तुम्ही मोठं बटण दाबू शकता.",
+  "snoozed": "ठीक आहे. {min} मिनिटांनी पुन्हा आठवण करीन.",
+  "lowStock": "{name} संपत आलं आहे. नवीन आणून ठेवा.",
+  "familyMissed": "{who}: {time} वाजताचं औषध ({name}) घेतल्याची खात्री झाली नाही.",
+  "summary": "मागचे {days} दिवस: {taken} वेळा घेतलं, {missed} वेळा राहिलं ({pct}%).",
+  "someone": "घरचे",
+  "aMed": "औषध",
+  "listSep": ", ",
+  "helpText": "तुम्ही म्हणू शकता: \"घेतलं\", \"मी आज औषध घेतलं का\", \"पुढचं कधी\", किंवा \"नंतर\"."
+ },
+ "intents": {
+  "taken": [
+   "घेतलं",
+   "घेतले",
+   "झालं",
+   "घेतली"
+  ],
+  "notYet": [
+   "अजून नाही"
+  ],
+  "snooze": [
+   "नंतर",
+   "थांबा",
+   "थोड्या वेळाने"
+  ],
+  "askToday": [
+   "घेतलं का",
+   "घेतले का"
+  ],
+  "askNext": [
+   "पुढचं",
+   "कधी",
+   "किती वाजता"
+  ],
+  "askWhich": [
+   "कोणतं औषध",
+   "कोणती औषधं"
+  ],
+  "help": [
+   "मदत",
+   "काय म्हणू"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Malay — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["ms"] = {
+ "code": "ms",
+ "meta": {
+  "name": "Bahasa Melayu",
+  "english": "Malay",
+  "tts": "ms-MY",
+  "asr": "ms-MY",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Peringatan ubat",
+  "tapToStart": "Sentuh di sini untuk mula",
+  "startHint": "Skrin akan sentiasa menyala. Saya akan bercakap bila tiba masanya.",
+  "takenBtn": "Saya sudah makan",
+  "snoozeBtn": "Ingatkan lagi 10 minit",
+  "talkBtn": "Cakap dengan saya",
+  "listening": "Sedang mendengar…",
+  "nextDose": "Seterusnya",
+  "allDoneToday": "Semua ubat hari ini sudah dimakan",
+  "nothingScheduled": "Belum ada ubat ditetapkan",
+  "todayList": "Hari ini",
+  "statusTaken": "Sudah",
+  "statusMissed": "Tertinggal",
+  "statusDue": "Sekarang",
+  "statusLater": "Nanti",
+  "settings": "Tetapan",
+  "back": "Kembali",
+  "addMed": "Tambah ubat",
+  "edit": "Ubah",
+  "medName": "Nama ubat",
+  "times": "Masa",
+  "addTime": "Tambah masa",
+  "stock": "Baki biji (pilihan)",
+  "lowStockAt": "Beri amaran bila tinggal",
+  "photo": "Gambar kotak ubat",
+  "recordVoice": "Rakam suara ahli keluarga",
+  "stopRec": "Berhenti merakam",
+  "playVoice": "Main",
+  "removeVoice": "Buang rakaman",
+  "save": "Simpan",
+  "delete": "Padam",
+  "language": "Bahasa",
+  "rate": "Kelajuan bercakap",
+  "repeatEvery": "Ulang setiap (minit)",
+  "maxRepeats": "Bilangan ulangan",
+  "autoListen": "Dengar jawapan selepas setiap peringatan",
+  "family": "Makluman keluarga",
+  "familyHelp": "Jika ubat tertinggal, mesej dihantar kepada keluarga melalui ntfy (percuma, sumber terbuka). Keluarga pasang aplikasi ntfy dan langgan topik yang sama.",
+  "familyWho": "Nama panggilan (cth. Mak)",
+  "familyTopic": "Topik (perkataan rahsia yang panjang)",
+  "includeNames": "Masukkan nama ubat dalam mesej",
+  "testAlert": "Hantar mesej ujian",
+  "shareSummary": "Kongsi ringkasan mingguan",
+  "exportData": "Sandarkan data",
+  "importData": "Pulihkan data",
+  "csv": "Eksport rekod (CSV)",
+  "noVoice": "Peranti ini tiada suara untuk bahasa ini. Teks tetap dipaparkan dan loceng akan berbunyi.",
+  "noMic": "Input suara tidak tersedia. Sila tekan butang besar.",
+  "disclaimer": "Aplikasi ini hanya mengingatkan dan merekod. Ia tidak memberi nasihat perubatan. Ikut arahan doktor atau ahli farmasi.",
+  "saved": "Disimpan"
+ },
+ "say": {
+  "remind": "{name}. Sudah tiba masa makan ubat. Selepas makan, sebut \"sudah\", atau tekan butang hijau besar.",
+  "remindAgain": "Peringatan sekali lagi: {name}. Sila makan ubat, kemudian sebut \"sudah\".",
+  "takenOk": "Bagus. Saya sudah catat.",
+  "earlyTaken": "Sudah dicatat. Itu ubat untuk pukul {time}.",
+  "alreadyTaken": "Anda sudah catat makan ubat pada pukul {time}. Tiada ubat lagi sekarang.",
+  "nothingDue": "Tiada ubat perlu dimakan sekarang.",
+  "todayStatus": "Hari ini sudah makan {taken} kali. Tinggal {left} kali lagi. Tertinggal {missed} kali.",
+  "allTaken": "Sudah. Semua ubat hari ini sudah dimakan.",
+  "nextAt": "Seterusnya pukul {time}: {name}.",
+  "noNext": "Tiada lagi untuk hari ini.",
+  "whichMeds": "Ubat hari ini: {list}.",
+  "didntGet": "Maaf, saya tidak dengar dengan jelas. Anda boleh tekan butang besar.",
+  "snoozed": "Baiklah. Saya ingatkan lagi dalam {min} minit.",
+  "lowStock": "{name} hampir habis. Sila dapatkan bekalan baru.",
+  "familyMissed": "{who}: ubat pukul {time} ({name}) belum disahkan dimakan.",
+  "summary": "{days} hari lepas: {taken} kali dimakan, {missed} kali tertinggal ({pct}%).",
+  "someone": "Ahli keluarga",
+  "aMed": "ubat",
+  "listSep": ", ",
+  "helpText": "Anda boleh sebut: \"sudah\", \"saya dah makan ubat ke hari ini\", \"ubat seterusnya bila\", atau \"nanti\"."
+ },
+ "intents": {
+  "taken": [
+   "sudah makan",
+   "dah makan",
+   "sudah",
+   "dah",
+   "siap",
+   "telah makan"
+  ],
+  "notYet": [
+   "belum",
+   "tak lagi"
+  ],
+  "snooze": [
+   "nanti",
+   "tunggu",
+   "kejap",
+   "sekejap lagi"
+  ],
+  "askToday": [
+   "dah makan ke",
+   "sudah makan ke",
+   "makan ubat ke"
+  ],
+  "askNext": [
+   "seterusnya",
+   "bila lagi",
+   "pukul berapa"
+  ],
+  "askWhich": [
+   "ubat apa",
+   "ubat mana"
+  ],
+  "help": [
+   "tolong",
+   "bantuan"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Portuguese — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["pt"] = {
+ "code": "pt",
+ "meta": {
+  "name": "Português",
+  "english": "Portuguese",
+  "tts": "pt-BR",
+  "asr": "pt-BR",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Lembrete de remédios",
+  "tapToStart": "Toque aqui para começar",
+  "startHint": "A tela fica ligada. Eu falo quando chegar a hora.",
+  "takenBtn": "Já tomei",
+  "snoozeBtn": "Lembrar em 10 minutos",
+  "talkBtn": "Fale comigo",
+  "listening": "Ouvindo…",
+  "nextDose": "Próximo",
+  "allDoneToday": "Tomou tudo de hoje",
+  "nothingScheduled": "Ainda não há remédios",
+  "todayList": "Hoje",
+  "statusTaken": "Tomado",
+  "statusMissed": "Esquecido",
+  "statusDue": "Agora",
+  "statusLater": "Mais tarde",
+  "settings": "Configurações",
+  "back": "Voltar",
+  "addMed": "Adicionar remédio",
+  "edit": "Editar",
+  "medName": "Nome do remédio",
+  "times": "Horários",
+  "addTime": "Adicionar horário",
+  "stock": "Comprimidos restantes (opcional)",
+  "lowStockAt": "Avisar quando restarem",
+  "photo": "Foto da caixa",
+  "recordVoice": "Gravar a voz de um familiar",
+  "stopRec": "Parar gravação",
+  "playVoice": "Tocar",
+  "removeVoice": "Apagar gravação",
+  "save": "Salvar",
+  "delete": "Excluir",
+  "language": "Idioma",
+  "rate": "Velocidade da fala",
+  "repeatEvery": "Repetir a cada (minutos)",
+  "maxRepeats": "Número de repetições",
+  "autoListen": "Ouvir a resposta depois de cada lembrete",
+  "family": "Aviso à família",
+  "familyHelp": "Se uma dose for esquecida, uma mensagem vai para a família pelo ntfy (grátis e de código aberto). A família instala o app ntfy e assina o mesmo tópico.",
+  "familyWho": "Nome exibido (ex.: Mãe)",
+  "familyTopic": "Tópico (uma palavra secreta longa)",
+  "includeNames": "Incluir o nome do remédio",
+  "testAlert": "Enviar mensagem de teste",
+  "shareSummary": "Compartilhar resumo da semana",
+  "exportData": "Fazer backup",
+  "importData": "Restaurar dados",
+  "csv": "Exportar histórico (CSV)",
+  "noVoice": "Este aparelho não tem voz para este idioma. O texto aparece e toca um sinal.",
+  "noMic": "A voz não está disponível aqui. Use o botão grande.",
+  "disclaimer": "Este app só lembra e registra. Não dá conselhos médicos. Siga as orientações do médico ou farmacêutico.",
+  "saved": "Salvo"
+ },
+ "say": {
+  "remind": "{name}. Hora do remédio. Depois de tomar, diga \"já tomei\", ou aperte o botão verde grande.",
+  "remindAgain": "Lembrando de novo: {name}. Tome e diga \"já tomei\".",
+  "takenOk": "Muito bem. Já anotei.",
+  "earlyTaken": "Anotado. Era o remédio das {time}.",
+  "alreadyTaken": "Você já registrou o remédio às {time}. Agora não há mais nada.",
+  "nothingDue": "Agora não há remédio para tomar.",
+  "todayStatus": "Hoje você tomou {taken}. Faltam {left}. Esquecidos: {missed}.",
+  "allTaken": "Sim. Você tomou tudo de hoje.",
+  "nextAt": "O próximo é às {time}: {name}.",
+  "noNext": "Não há mais nada hoje.",
+  "whichMeds": "Remédios de hoje: {list}.",
+  "didntGet": "Desculpe, não entendi. Você pode apertar o botão grande.",
+  "snoozed": "Tudo bem. Lembro de novo em {min} minutos.",
+  "lowStock": "{name} está acabando. Peça mais, por favor.",
+  "familyMissed": "{who}: o remédio das {time} ({name}) não foi confirmado.",
+  "summary": "Últimos {days} dias: {taken} tomados, {missed} esquecidos ({pct}%).",
+  "someone": "Seu familiar",
+  "aMed": "remédio",
+  "listSep": ", ",
+  "helpText": "Você pode dizer: \"já tomei\", \"tomei o remédio hoje?\", \"qual é o próximo?\", ou \"depois\"."
+ },
+ "intents": {
+  "taken": [
+   "já tomei",
+   "ja tomei",
+   "tomei",
+   "pronto",
+   "feito"
+  ],
+  "notYet": [
+   "ainda não",
+   "ainda nao"
+  ],
+  "snooze": [
+   "depois",
+   "espera",
+   "mais tarde"
+  ],
+  "askToday": [
+   "tomei o remédio hoje",
+   "já tomei hoje",
+   "eu tomei"
+  ],
+  "askNext": [
+   "próximo",
+   "proximo",
+   "que horas"
+  ],
+  "askWhich": [
+   "qual remédio",
+   "que remédio",
+   "quais remédios"
+  ],
+  "help": [
+   "ajuda",
+   "o que eu digo"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Russian — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["ru"] = {
+ "code": "ru",
+ "meta": {
+  "name": "Русский",
+  "english": "Russian",
+  "tts": "ru-RU",
+  "asr": "ru-RU",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Напоминание о лекарствах",
+  "tapToStart": "Нажмите здесь, чтобы начать",
+  "startHint": "Экран не будет гаснуть. Когда придёт время, я скажу вслух.",
+  "takenBtn": "Я выпил(а)",
+  "snoozeBtn": "Напомнить через 10 минут",
+  "talkBtn": "Поговорить со мной",
+  "listening": "Слушаю…",
+  "nextDose": "Следующее",
+  "allDoneToday": "Все лекарства на сегодня приняты",
+  "nothingScheduled": "Лекарства ещё не добавлены",
+  "todayList": "Сегодня",
+  "statusTaken": "Принято",
+  "statusMissed": "Пропущено",
+  "statusDue": "Сейчас",
+  "statusLater": "Позже",
+  "settings": "Настройки",
+  "back": "Назад",
+  "addMed": "Добавить лекарство",
+  "edit": "Изменить",
+  "medName": "Название лекарства",
+  "times": "Время приёма",
+  "addTime": "Добавить время",
+  "stock": "Осталось таблеток (необязательно)",
+  "lowStockAt": "Предупредить, когда останется",
+  "photo": "Фото упаковки",
+  "recordVoice": "Записать голос близкого",
+  "stopRec": "Остановить запись",
+  "playVoice": "Прослушать",
+  "removeVoice": "Удалить запись",
+  "save": "Сохранить",
+  "delete": "Удалить",
+  "language": "Язык",
+  "rate": "Скорость речи",
+  "repeatEvery": "Повторять каждые (минут)",
+  "maxRepeats": "Сколько раз повторять",
+  "autoListen": "Слушать ответ после каждого напоминания",
+  "family": "Оповещение семьи",
+  "familyHelp": "Если приём пропущен, семье придёт сообщение через ntfy (бесплатно, открытый код). Близкие ставят приложение ntfy и подписываются на ту же тему.",
+  "familyWho": "Как подписывать (например, Мама)",
+  "familyTopic": "Тема (длинное секретное слово)",
+  "includeNames": "Указывать название лекарства",
+  "testAlert": "Отправить проверочное сообщение",
+  "shareSummary": "Поделиться итогами недели",
+  "exportData": "Резервная копия",
+  "importData": "Восстановить данные",
+  "csv": "Экспорт истории (CSV)",
+  "noVoice": "На этом устройстве нет голоса для этого языка. Будет показан текст и прозвучит сигнал.",
+  "noMic": "Голосовой ввод здесь недоступен. Нажмите большую кнопку.",
+  "disclaimer": "Приложение только напоминает и записывает. Оно не даёт медицинских советов. Следуйте указаниям врача или фармацевта.",
+  "saved": "Сохранено"
+ },
+ "say": {
+  "remind": "{name}. Пора принять лекарство. Когда примете, скажите «выпил», «выпила» или нажмите большую зелёную кнопку.",
+  "remindAgain": "Напоминаю ещё раз: {name}. Примите лекарство и скажите «выпил» или «выпила».",
+  "takenOk": "Хорошо. Я записал.",
+  "earlyTaken": "Записано. Это было лекарство на {time}.",
+  "alreadyTaken": "Вы уже отметили приём в {time}. Сейчас больше ничего не нужно.",
+  "nothingDue": "Сейчас лекарств принимать не нужно.",
+  "todayStatus": "Сегодня принято: {taken}. Осталось: {left}. Пропущено: {missed}.",
+  "allTaken": "Да. Все лекарства на сегодня приняты.",
+  "nextAt": "Следующее в {time}: {name}.",
+  "noNext": "На сегодня больше ничего нет.",
+  "whichMeds": "Лекарства на сегодня: {list}.",
+  "didntGet": "Простите, не расслышал. Можно нажать большую кнопку.",
+  "snoozed": "Хорошо. Напомню через {min} минут.",
+  "lowStock": "{name} скоро закончится. Не забудьте купить ещё.",
+  "familyMissed": "{who}: приём в {time} ({name}) не подтверждён.",
+  "summary": "За {days} дней: принято {taken}, пропущено {missed} ({pct}%).",
+  "someone": "Ваш близкий",
+  "aMed": "лекарство",
+  "listSep": ", ",
+  "helpText": "Можно сказать: «выпил», «я сегодня пил лекарство», «что дальше» или «позже»."
+ },
+ "intents": {
+  "taken": [
+   "выпил",
+   "выпила",
+   "принял",
+   "приняла",
+   "готово"
+  ],
+  "notYet": [
+   "ещё нет",
+   "еще нет",
+   "не пил"
+  ],
+  "snooze": [
+   "позже",
+   "подожди",
+   "потом"
+  ],
+  "askToday": [
+   "я сегодня пил",
+   "я пила сегодня",
+   "я принимал",
+   "я уже пил"
+  ],
+  "askNext": [
+   "что дальше",
+   "следующее",
+   "когда"
+  ],
+  "askWhich": [
+   "какое лекарство",
+   "какие лекарства",
+   "какие таблетки"
+  ],
+  "help": [
+   "помощь",
+   "что сказать"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Swahili — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["sw"] = {
+ "code": "sw",
+ "meta": {
+  "name": "Kiswahili",
+  "english": "Swahili",
+  "tts": "sw-KE",
+  "asr": "sw-KE",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Kikumbusho cha dawa",
+  "tapToStart": "Gusa hapa kuanza",
+  "startHint": "Skrini itabaki imewaka. Wakati ukifika nitazungumza kukukumbusha.",
+  "takenBtn": "Nimekunywa",
+  "snoozeBtn": "Nikumbushe baada ya dakika 10",
+  "talkBtn": "Ongea nami",
+  "listening": "Ninasikiliza…",
+  "nextDose": "Inayofuata",
+  "allDoneToday": "Dawa zote za leo zimekamilika",
+  "nothingScheduled": "Bado hakuna dawa",
+  "todayList": "Leo",
+  "statusTaken": "Imekunywa",
+  "statusMissed": "Imesahaulika",
+  "statusDue": "Sasa",
+  "statusLater": "Baadaye",
+  "settings": "Mipangilio",
+  "back": "Rudi",
+  "addMed": "Ongeza dawa",
+  "edit": "Badilisha",
+  "medName": "Jina la dawa",
+  "times": "Saa",
+  "addTime": "Ongeza saa",
+  "stock": "Vidonge vilivyobaki (si lazima)",
+  "lowStockAt": "Onya vikibaki",
+  "photo": "Picha ya kisanduku",
+  "recordVoice": "Rekodi sauti ya mwanafamilia",
+  "stopRec": "Acha kurekodi",
+  "playVoice": "Cheza",
+  "removeVoice": "Futa rekodi",
+  "save": "Hifadhi",
+  "delete": "Futa",
+  "language": "Lugha",
+  "rate": "Kasi ya kuongea",
+  "repeatEvery": "Rudia kila (dakika)",
+  "maxRepeats": "Mara za kurudia",
+  "autoListen": "Sikiliza jibu baada ya kila kikumbusho",
+  "family": "Taarifa kwa familia",
+  "familyHelp": "Dawa ikisahaulika, ujumbe utatumwa kwa familia kupitia ntfy (bure, chanzo huria). Wanafamilia wasakinishe programu ya ntfy na kujiunga na mada ileile.",
+  "familyWho": "Jina la kuonyesha (mf. Mama)",
+  "familyTopic": "Mada (neno refu la siri)",
+  "includeNames": "Weka jina la dawa kwenye ujumbe",
+  "testAlert": "Tuma ujumbe wa majaribio",
+  "shareSummary": "Shiriki muhtasari wa wiki",
+  "exportData": "Hifadhi nakala",
+  "importData": "Rejesha data",
+  "csv": "Hamisha historia (CSV)",
+  "noVoice": "Kifaa hiki hakina sauti ya lugha hii. Maandishi yataonekana na kengele italia.",
+  "noMic": "Sauti haipatikani hapa. Tafadhali bonyeza kitufe kikubwa.",
+  "disclaimer": "Programu hii inakumbusha na kurekodi tu. Haitoi ushauri wa matibabu. Fuata maelekezo ya daktari au mfamasia.",
+  "saved": "Imehifadhiwa"
+ },
+ "say": {
+  "remind": "{name}. Ni wakati wa dawa. Ukishakunywa, sema \"nimekunywa\", au bonyeza kitufe kikubwa cha kijani.",
+  "remindAgain": "Nakukumbusha tena: {name}. Tafadhali kunywa, kisha sema \"nimekunywa\".",
+  "takenOk": "Vizuri sana. Nimeandika.",
+  "earlyTaken": "Nimeandika. Hiyo ilikuwa dawa ya saa {time}.",
+  "alreadyTaken": "Umeshaandika kunywa dawa saa {time}. Hakuna dawa nyingine sasa.",
+  "nothingDue": "Hakuna dawa ya kunywa sasa.",
+  "todayStatus": "Leo umekunywa mara {taken}. Zimebaki mara {left}. Zilizosahaulika: {missed}.",
+  "allTaken": "Ndiyo. Umekunywa dawa zote za leo.",
+  "nextAt": "Inayofuata ni saa {time}: {name}.",
+  "noNext": "Hakuna nyingine leo.",
+  "whichMeds": "Dawa za leo: {list}.",
+  "didntGet": "Samahani, sikusikia vizuri. Unaweza kubonyeza kitufe kikubwa.",
+  "snoozed": "Sawa. Nitakukumbusha tena baada ya dakika {min}.",
+  "lowStock": "{name} inakaribia kuisha. Tafadhali pata nyingine.",
+  "familyMissed": "{who}: dawa ya saa {time} ({name}) haijathibitishwa.",
+  "summary": "Siku {days} zilizopita: mara {taken} imekunywa, mara {missed} imesahaulika ({pct}%).",
+  "someone": "Mwanafamilia",
+  "aMed": "dawa",
+  "listSep": ", ",
+  "helpText": "Unaweza kusema: \"nimekunywa\", \"nimekunywa dawa leo\", \"inayofuata ni lini\", au \"baadaye\"."
+ },
+ "intents": {
+  "taken": [
+   "nimekunywa",
+   "nimemeza",
+   "tayari",
+   "nimemaliza"
+  ],
+  "notYet": [
+   "bado"
+  ],
+  "snooze": [
+   "baadaye",
+   "subiri",
+   "kidogo"
+  ],
+  "askToday": [
+   "nimekunywa dawa leo",
+   "je nimekunywa",
+   "nimeshakunywa"
+  ],
+  "askNext": [
+   "inayofuata",
+   "lini",
+   "saa ngapi"
+  ],
+  "askWhich": [
+   "dawa gani",
+   "dawa zipi"
+  ],
+  "help": [
+   "msaada",
+   "niseme nini"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Tamil — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["ta"] = {
+ "code": "ta",
+ "meta": {
+  "name": "தமிழ்",
+  "english": "Tamil",
+  "tts": "ta-IN",
+  "asr": "ta-IN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "மருந்து நினைவூட்டல்",
+  "tapToStart": "தொடங்க இங்கே தொடவும்",
+  "startHint": "திரை எரிந்தபடியே இருக்கும். நேரம் வந்ததும் நான் சொல்லி நினைவூட்டுவேன்.",
+  "takenBtn": "சாப்பிட்டேன்",
+  "snoozeBtn": "10 நிமிடம் கழித்து நினைவூட்டு",
+  "talkBtn": "என்னிடம் பேசுங்கள்",
+  "listening": "கேட்கிறேன்…",
+  "nextDose": "அடுத்தது",
+  "allDoneToday": "இன்றைய மருந்துகள் எல்லாம் முடிந்தன",
+  "nothingScheduled": "இன்னும் மருந்து சேர்க்கவில்லை",
+  "todayList": "இன்று",
+  "statusTaken": "சாப்பிட்டது",
+  "statusMissed": "தவறியது",
+  "statusDue": "இப்போது",
+  "statusLater": "பிறகு",
+  "settings": "அமைப்புகள்",
+  "back": "பின்செல்",
+  "addMed": "மருந்து சேர்",
+  "edit": "மாற்று",
+  "medName": "மருந்தின் பெயர்",
+  "times": "நேரங்கள்",
+  "addTime": "நேரம் சேர்",
+  "stock": "மீதமுள்ள மாத்திரைகள் (விருப்பம்)",
+  "lowStockAt": "இவ்வளவு மீதமிருந்தால் சொல்",
+  "photo": "மருந்து பெட்டியின் படம்",
+  "recordVoice": "குடும்பத்தினர் குரலைப் பதிவு செய்",
+  "stopRec": "பதிவை நிறுத்து",
+  "playVoice": "இயக்கு",
+  "removeVoice": "பதிவை நீக்கு",
+  "save": "சேமி",
+  "delete": "நீக்கு",
+  "language": "மொழி",
+  "rate": "பேச்சு வேகம்",
+  "repeatEvery": "எத்தனை நிமிடத்துக்கு ஒருமுறை மீண்டும்",
+  "maxRepeats": "எத்தனை முறை மீண்டும்",
+  "autoListen": "ஒவ்வொரு நினைவூட்டலுக்குப் பிறகும் பதிலைக் கேள்",
+  "family": "குடும்பத்துக்கு அறிவிப்பு",
+  "familyHelp": "மருந்து தவறினால் ntfy (இலவசம், திறந்த மூலம்) வழியாகக் குடும்பத்துக்குச் செய்தி போகும். குடும்பத்தினர் ntfy செயலியை நிறுவி அதே தலைப்பைப் பின்தொடர வேண்டும்.",
+  "familyWho": "காட்டும் பெயர் (எ.கா. அம்மா)",
+  "familyTopic": "தலைப்பு (நீண்ட ரகசியச் சொல்)",
+  "includeNames": "செய்தியில் மருந்தின் பெயரைச் சேர்",
+  "testAlert": "சோதனைச் செய்தி அனுப்பு",
+  "shareSummary": "வாரச் சுருக்கத்தைப் பகிர்",
+  "exportData": "தரவு காப்பு",
+  "importData": "தரவை மீட்டெடு",
+  "csv": "வரலாற்றை ஏற்றுமதி செய் (CSV)",
+  "noVoice": "இந்தக் கருவியில் இந்த மொழிக் குரல் இல்லை. எழுத்து தெரியும், மணி ஒலிக்கும்.",
+  "noMic": "இங்கே குரல் உள்ளீடு இல்லை. பெரிய பொத்தானை அழுத்துங்கள்.",
+  "disclaimer": "இந்தச் செயலி நினைவூட்டி, பதிவு மட்டுமே செய்யும். மருத்துவ ஆலோசனை தராது. மருத்துவர் அல்லது மருந்தாளுநர் சொல்வதைப் பின்பற்றுங்கள்.",
+  "saved": "சேமிக்கப்பட்டது"
+ },
+ "say": {
+  "remind": "{name}. மருந்து சாப்பிடும் நேரம். சாப்பிட்ட பிறகு \"சாப்பிட்டேன்\" என்று சொல்லுங்கள், அல்லது பெரிய பச்சைப் பொத்தானை அழுத்துங்கள்.",
+  "remindAgain": "மீண்டும் நினைவூட்டுகிறேன்: {name}. சாப்பிட்டு \"சாப்பிட்டேன்\" என்று சொல்லுங்கள்.",
+  "takenOk": "நல்லது. பதிவு செய்துவிட்டேன்.",
+  "earlyTaken": "பதிவு செய்தேன். இது {time} மணி மருந்து.",
+  "alreadyTaken": "நீங்கள் {time} மணிக்கு மருந்து சாப்பிட்டதாகப் பதிவு உள்ளது. இப்போது வேறு மருந்து இல்லை.",
+  "nothingDue": "இப்போது சாப்பிட வேண்டிய மருந்து இல்லை.",
+  "todayStatus": "இன்று {taken} முறை சாப்பிட்டீர்கள். இன்னும் {left} முறை உள்ளது. தவறியது {missed}.",
+  "allTaken": "ஆம். இன்றைய மருந்துகள் எல்லாம் சாப்பிட்டுவிட்டீர்கள்.",
+  "nextAt": "அடுத்தது {time} மணிக்கு: {name}.",
+  "noNext": "இன்று இனி ஒன்றுமில்லை.",
+  "whichMeds": "இன்றைய மருந்துகள்: {list}.",
+  "didntGet": "மன்னிக்கவும், சரியாகக் கேட்கவில்லை. பெரிய பொத்தானை அழுத்தலாம்.",
+  "snoozed": "சரி. {min} நிமிடத்தில் மீண்டும் நினைவூட்டுகிறேன்.",
+  "lowStock": "{name} தீர்ந்து போகிறது. புதிதாக வாங்கிக்கொள்ளுங்கள்.",
+  "familyMissed": "{who}: {time} மணி மருந்து ({name}) சாப்பிட்டது உறுதி செய்யப்படவில்லை.",
+  "summary": "கடந்த {days} நாள்: {taken} முறை சாப்பிட்டது, {missed} முறை தவறியது ({pct}%).",
+  "someone": "குடும்ப உறுப்பினர்",
+  "aMed": "மருந்து",
+  "listSep": ", ",
+  "helpText": "நீங்கள் சொல்லலாம்: \"சாப்பிட்டேன்\", \"இன்று மருந்து சாப்பிட்டேனா\", \"அடுத்தது எப்போது\", அல்லது \"பிறகு\"."
+ },
+ "intents": {
+  "taken": [
+   "சாப்பிட்டேன்",
+   "சாப்டேன்",
+   "எடுத்துக்கொண்டேன்",
+   "முடிந்தது"
+  ],
+  "notYet": [
+   "இன்னும் இல்லை"
+  ],
+  "snooze": [
+   "பிறகு",
+   "கொஞ்சம் கழித்து",
+   "இரு"
+  ],
+  "askToday": [
+   "சாப்பிட்டேனா",
+   "எடுத்தேனா"
+  ],
+  "askNext": [
+   "அடுத்தது",
+   "எப்போது",
+   "எத்தனை மணி"
+  ],
+  "askWhich": [
+   "என்ன மருந்து",
+   "எந்த மருந்து"
+  ],
+  "help": [
+   "உதவி",
+   "என்ன சொல்லலாம்"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Telugu — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["te"] = {
+ "code": "te",
+ "meta": {
+  "name": "తెలుగు",
+  "english": "Telugu",
+  "tts": "te-IN",
+  "asr": "te-IN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "మందుల గుర్తు",
+  "tapToStart": "మొదలుపెట్టడానికి ఇక్కడ తాకండి",
+  "startHint": "స్క్రీన్ వెలుగుతూనే ఉంటుంది. సమయం కాగానే నేను మాట్లాడి గుర్తు చేస్తాను.",
+  "takenBtn": "వేసుకున్నాను",
+  "snoozeBtn": "10 నిమిషాల తర్వాత గుర్తు చేయి",
+  "talkBtn": "నాతో మాట్లాడండి",
+  "listening": "వింటున్నాను…",
+  "nextDose": "తర్వాతది",
+  "allDoneToday": "ఈ రోజు మందులన్నీ అయిపోయాయి",
+  "nothingScheduled": "ఇంకా మందులు చేర్చలేదు",
+  "todayList": "ఈ రోజు",
+  "statusTaken": "వేసుకున్నారు",
+  "statusMissed": "మిస్ అయ్యింది",
+  "statusDue": "ఇప్పుడు",
+  "statusLater": "తర్వాత",
+  "settings": "సెట్టింగ్‌లు",
+  "back": "వెనక్కి",
+  "addMed": "మందు చేర్చు",
+  "edit": "మార్చు",
+  "medName": "మందు పేరు",
+  "times": "సమయాలు",
+  "addTime": "సమయం చేర్చు",
+  "stock": "మిగిలిన మాత్రలు (ఐచ్ఛికం)",
+  "lowStockAt": "ఇన్ని మిగిలితే చెప్పు",
+  "photo": "మందు డబ్బా ఫోటో",
+  "recordVoice": "కుటుంబ సభ్యుల గొంతు రికార్డ్ చేయి",
+  "stopRec": "రికార్డింగ్ ఆపు",
+  "playVoice": "వినిపించు",
+  "removeVoice": "రికార్డింగ్ తీసివేయి",
+  "save": "సేవ్ చేయి",
+  "delete": "తొలగించు",
+  "language": "భాష",
+  "rate": "మాట్లాడే వేగం",
+  "repeatEvery": "ఎన్ని నిమిషాలకోసారి మళ్లీ",
+  "maxRepeats": "ఎన్నిసార్లు మళ్లీ",
+  "autoListen": "ప్రతి గుర్తు తర్వాత జవాబు విను",
+  "family": "కుటుంబానికి సమాచారం",
+  "familyHelp": "మందు మిస్ అయితే ntfy (ఉచితం, ఓపెన్ సోర్స్) ద్వారా కుటుంబానికి సందేశం వెళ్తుంది. కుటుంబ సభ్యులు ntfy యాప్ వేసుకుని అదే టాపిక్‌ను సబ్‌స్క్రైబ్ చేయాలి.",
+  "familyWho": "చూపించే పేరు (ఉదా. అమ్మ)",
+  "familyTopic": "టాపిక్ (పొడవైన రహస్య పదం)",
+  "includeNames": "సందేశంలో మందు పేరు రాయి",
+  "testAlert": "పరీక్ష సందేశం పంపు",
+  "shareSummary": "వారపు సారాంశం పంచుకో",
+  "exportData": "డేటా బ్యాకప్",
+  "importData": "డేటా తిరిగి తెచ్చు",
+  "csv": "చరిత్ర ఎగుమతి (CSV)",
+  "noVoice": "ఈ పరికరంలో ఈ భాష గొంతు లేదు. అక్షరాలు కనిపిస్తాయి, గంట మోగుతుంది.",
+  "noMic": "ఇక్కడ గొంతుతో జవాబు కుదరదు. పెద్ద బటన్ నొక్కండి.",
+  "disclaimer": "ఈ యాప్ గుర్తు చేసి, నమోదు మాత్రమే చేస్తుంది. వైద్య సలహా ఇవ్వదు. డాక్టర్ లేదా ఫార్మసిస్ట్ చెప్పినట్లు చేయండి.",
+  "saved": "సేవ్ అయింది"
+ },
+ "say": {
+  "remind": "{name}. మందు వేసుకునే సమయం అయింది. వేసుకున్నాక \"వేసుకున్నాను\" అని చెప్పండి, లేదా పెద్ద ఆకుపచ్చ బటన్ నొక్కండి.",
+  "remindAgain": "మళ్లీ గుర్తు చేస్తున్నాను: {name}. వేసుకుని \"వేసుకున్నాను\" అని చెప్పండి.",
+  "takenOk": "చాలా బాగుంది. నమోదు చేశాను.",
+  "earlyTaken": "నమోదు చేశాను. ఇది {time} గంటల మందు.",
+  "alreadyTaken": "మీరు {time}కి మందు వేసుకున్నట్టు ఇప్పటికే నమోదైంది. ఇప్పుడు ఇంకేమీ లేదు.",
+  "nothingDue": "ఇప్పుడు వేసుకోవాల్సిన మందు లేదు.",
+  "todayStatus": "ఈ రోజు {taken} సార్లు వేసుకున్నారు. ఇంకా {left} సార్లు ఉంది. మిస్ అయినవి {missed}.",
+  "allTaken": "అవును. ఈ రోజు మందులన్నీ వేసుకున్నారు.",
+  "nextAt": "తర్వాతది {time}కి: {name}.",
+  "noNext": "ఈ రోజు ఇంకేమీ లేదు.",
+  "whichMeds": "ఈ రోజు మందులు: {list}.",
+  "didntGet": "క్షమించండి, సరిగా వినిపించలేదు. పెద్ద బటన్ నొక్కవచ్చు.",
+  "snoozed": "సరే. {min} నిమిషాల తర్వాత మళ్లీ గుర్తు చేస్తాను.",
+  "lowStock": "{name} అయిపోతోంది. కొత్తవి తెప్పించుకోండి.",
+  "familyMissed": "{who}: {time} మందు ({name}) వేసుకున్నట్టు నిర్ధారణ కాలేదు.",
+  "summary": "గత {days} రోజులు: {taken} సార్లు వేసుకున్నారు, {missed} సార్లు మిస్ ({pct}%).",
+  "someone": "కుటుంబ సభ్యులు",
+  "aMed": "మందు",
+  "listSep": ", ",
+  "helpText": "మీరు ఇలా చెప్పవచ్చు: \"వేసుకున్నాను\", \"ఈ రోజు మందు వేసుకున్నానా\", \"తర్వాతది ఎప్పుడు\", లేదా \"తర్వాత\"."
+ },
+ "intents": {
+  "taken": [
+   "వేసుకున్నాను",
+   "తీసుకున్నాను",
+   "అయిపోయింది"
+  ],
+  "notYet": [
+   "ఇంకా లేదు"
+  ],
+  "snooze": [
+   "తర్వాత",
+   "కాసేపు ఆగు"
+  ],
+  "askToday": [
+   "వేసుకున్నానా",
+   "తీసుకున్నానా"
+  ],
+  "askNext": [
+   "తర్వాతది",
+   "ఎప్పుడు",
+   "ఎన్ని గంటలకు"
+  ],
+  "askWhich": [
+   "ఏ మందు",
+   "ఏం మందు"
+  ],
+  "help": [
+   "సహాయం",
+   "ఏం చెప్పాలి"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Thai — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["th"] = {
+ "code": "th",
+ "meta": {
+  "name": "ไทย",
+  "english": "Thai",
+  "tts": "th-TH",
+  "asr": "th-TH",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "เตือนกินยา",
+  "tapToStart": "แตะที่นี่เพื่อเริ่ม",
+  "startHint": "หน้าจอจะเปิดค้างไว้ ถึงเวลาแล้วฉันจะพูดเตือน",
+  "takenBtn": "กินแล้ว",
+  "snoozeBtn": "เตือนอีกใน 10 นาที",
+  "talkBtn": "คุยกับฉัน",
+  "listening": "กำลังฟัง…",
+  "nextDose": "ถัดไป",
+  "allDoneToday": "วันนี้กินยาครบแล้ว",
+  "nothingScheduled": "ยังไม่ได้ใส่ยา",
+  "todayList": "วันนี้",
+  "statusTaken": "กินแล้ว",
+  "statusMissed": "ลืม",
+  "statusDue": "ตอนนี้",
+  "statusLater": "ทีหลัง",
+  "settings": "ตั้งค่า",
+  "back": "กลับ",
+  "addMed": "เพิ่มยา",
+  "edit": "แก้ไข",
+  "medName": "ชื่อยา",
+  "times": "เวลา",
+  "addTime": "เพิ่มเวลา",
+  "stock": "จำนวนเม็ดที่เหลือ (ไม่บังคับ)",
+  "lowStockAt": "เตือนเมื่อเหลือ",
+  "photo": "รูปกล่องยา",
+  "recordVoice": "อัดเสียงคนในครอบครัว",
+  "stopRec": "หยุดอัด",
+  "playVoice": "เล่น",
+  "removeVoice": "ลบเสียง",
+  "save": "บันทึก",
+  "delete": "ลบ",
+  "language": "ภาษา",
+  "rate": "ความเร็วในการพูด",
+  "repeatEvery": "เตือนซ้ำทุก (นาที)",
+  "maxRepeats": "จำนวนครั้งที่เตือนซ้ำ",
+  "autoListen": "ฟังคำตอบหลังเตือนทุกครั้ง",
+  "family": "แจ้งครอบครัว",
+  "familyHelp": "ถ้าลืมกินยา จะส่งข้อความถึงครอบครัวผ่าน ntfy (ฟรี โอเพนซอร์ส) ให้คนในครอบครัวติดตั้งแอป ntfy และติดตามหัวข้อเดียวกัน",
+  "familyWho": "ชื่อที่แสดง (เช่น แม่)",
+  "familyTopic": "หัวข้อ (คำลับยาว ๆ)",
+  "includeNames": "ใส่ชื่อยาในข้อความ",
+  "testAlert": "ส่งข้อความทดสอบ",
+  "shareSummary": "แชร์สรุปรายสัปดาห์",
+  "exportData": "สำรองข้อมูล",
+  "importData": "กู้คืนข้อมูล",
+  "csv": "ส่งออกประวัติ (CSV)",
+  "noVoice": "เครื่องนี้ไม่มีเสียงภาษานี้ จะแสดงข้อความและมีเสียงกริ่ง",
+  "noMic": "ที่นี่ใช้เสียงพูดไม่ได้ กรุณากดปุ่มใหญ่",
+  "disclaimer": "แอปนี้แค่เตือนและบันทึก ไม่ให้คำแนะนำทางการแพทย์ โปรดทำตามแพทย์หรือเภสัชกร",
+  "saved": "บันทึกแล้ว"
+ },
+ "say": {
+  "remind": "{name} ถึงเวลากินยาแล้ว กินแล้วพูดว่า \"กินแล้ว\" หรือกดปุ่มสีเขียวใหญ่",
+  "remindAgain": "เตือนอีกครั้ง {name} กินแล้วพูดว่า \"กินแล้ว\" นะ",
+  "takenOk": "ดีมาก บันทึกแล้ว",
+  "earlyTaken": "บันทึกแล้ว นี่คือยาของเวลา {time}",
+  "alreadyTaken": "คุณบันทึกว่ากินยาไปแล้วตอน {time} ตอนนี้ไม่มียาต้องกิน",
+  "nothingDue": "ตอนนี้ไม่มียาต้องกิน",
+  "todayStatus": "วันนี้กินแล้ว {taken} ครั้ง เหลืออีก {left} ครั้ง ลืม {missed} ครั้ง",
+  "allTaken": "กินแล้ว วันนี้กินยาครบแล้ว",
+  "nextAt": "ครั้งต่อไปเวลา {time}: {name}",
+  "noNext": "วันนี้ไม่มีอีกแล้ว",
+  "whichMeds": "ยาของวันนี้: {list}",
+  "didntGet": "ขอโทษ ฟังไม่ชัด กดปุ่มใหญ่ได้เลย",
+  "snoozed": "ได้เลย อีก {min} นาทีจะเตือนอีกครั้ง",
+  "lowStock": "{name} ใกล้หมดแล้ว อย่าลืมไปรับยาเพิ่ม",
+  "familyMissed": "{who}: ยาเวลา {time} ({name}) ยังไม่ได้ยืนยันว่ากิน",
+  "summary": "{days} วันที่ผ่านมา: กิน {taken} ครั้ง ลืม {missed} ครั้ง ({pct}%)",
+  "someone": "คนในครอบครัว",
+  "aMed": "ยา",
+  "listSep": ", ",
+  "helpText": "พูดได้ว่า \"กินแล้ว\" \"วันนี้กินยาหรือยัง\" \"ครั้งต่อไปกี่โมง\" หรือ \"เดี๋ยวก่อน\""
+ },
+ "intents": {
+  "taken": [
+   "กินแล้ว",
+   "ทานแล้ว",
+   "เรียบร้อย"
+  ],
+  "notYet": [
+   "ยังไม่ได้กิน",
+   "ยังไม่กิน"
+  ],
+  "snooze": [
+   "เดี๋ยวก่อน",
+   "ทีหลัง",
+   "รอก่อน"
+  ],
+  "askToday": [
+   "กินยาหรือยัง",
+   "กินหรือยัง",
+   "กินแล้วหรือยัง"
+  ],
+  "askNext": [
+   "ต่อไป",
+   "กี่โมง"
+  ],
+  "askWhich": [
+   "ยาอะไร",
+   "ยาตัวไหน"
+  ],
+  "help": [
+   "ช่วย",
+   "พูดอะไรได้"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Filipino (Tagalog) — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["tl"] = {
+ "code": "tl",
+ "meta": {
+  "name": "Filipino",
+  "english": "Filipino (Tagalog)",
+  "tts": "fil-PH",
+  "asr": "fil-PH",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Paalala sa gamot",
+  "tapToStart": "Pindutin dito para magsimula",
+  "startHint": "Bukas lang ang screen. Magsasalita ako kapag oras na.",
+  "takenBtn": "Nainom ko na",
+  "snoozeBtn": "Paalalahanan ulit sa 10 minuto",
+  "talkBtn": "Kausapin ako",
+  "listening": "Nakikinig…",
+  "nextDose": "Susunod",
+  "allDoneToday": "Tapos na ang lahat ng gamot ngayon",
+  "nothingScheduled": "Wala pang gamot na nakalagay",
+  "todayList": "Ngayon",
+  "statusTaken": "Nainom",
+  "statusMissed": "Nakaligtaan",
+  "statusDue": "Ngayon na",
+  "statusLater": "Mamaya",
+  "settings": "Settings",
+  "back": "Bumalik",
+  "addMed": "Magdagdag ng gamot",
+  "edit": "Baguhin",
+  "medName": "Pangalan ng gamot",
+  "times": "Oras",
+  "addTime": "Magdagdag ng oras",
+  "stock": "Natitirang tableta (opsyonal)",
+  "lowStockAt": "Babalaan kapag ganito na lang",
+  "photo": "Litrato ng kahon",
+  "recordVoice": "I-record ang boses ng kapamilya",
+  "stopRec": "Itigil ang recording",
+  "playVoice": "Patugtugin",
+  "removeVoice": "Burahin ang recording",
+  "save": "I-save",
+  "delete": "Burahin",
+  "language": "Wika",
+  "rate": "Bilis ng pagsasalita",
+  "repeatEvery": "Ulitin tuwing (minuto)",
+  "maxRepeats": "Ilang beses uulitin",
+  "autoListen": "Makinig ng sagot pagkatapos ng bawat paalala",
+  "family": "Abiso sa pamilya",
+  "familyHelp": "Kapag nakaligtaan ang gamot, may mensaheng ipapadala sa pamilya gamit ang ntfy (libre, open source). Mag-install ang pamilya ng ntfy app at mag-subscribe sa parehong topic.",
+  "familyWho": "Pangalang ipapakita (hal. Nanay)",
+  "familyTopic": "Topic (mahabang lihim na salita)",
+  "includeNames": "Isama ang pangalan ng gamot",
+  "testAlert": "Magpadala ng test na mensahe",
+  "shareSummary": "Ibahagi ang buod ng linggo",
+  "exportData": "I-backup",
+  "importData": "I-restore",
+  "csv": "I-export ang history (CSV)",
+  "noVoice": "Walang boses para sa wikang ito sa device na ito. Lalabas ang text at tutunog ang bell.",
+  "noMic": "Hindi magagamit ang boses dito. Pindutin ang malaking button.",
+  "disclaimer": "Nagpapaalala at nagtatala lang ang app na ito. Hindi ito nagbibigay ng payong medikal. Sundin ang doktor o parmasyutiko.",
+  "saved": "Na-save"
+ },
+ "say": {
+  "remind": "{name}. Oras na ng gamot. Pagkainom, sabihin ang \"nainom ko na\", o pindutin ang malaking berdeng button.",
+  "remindAgain": "Paalala ulit: {name}. Inumin na po, tapos sabihin ang \"nainom ko na\".",
+  "takenOk": "Magaling. Naitala ko na.",
+  "earlyTaken": "Naitala. Iyan ang gamot para sa {time}.",
+  "alreadyTaken": "Naitala mo nang nainom ang gamot noong {time}. Wala nang iba ngayon.",
+  "nothingDue": "Walang gamot na iinumin ngayon.",
+  "todayStatus": "Ngayong araw, {taken} na ang nainom. {left} pa ang natitira. Nakaligtaan: {missed}.",
+  "allTaken": "Oo. Tapos na ang lahat ng gamot ngayon.",
+  "nextAt": "Ang susunod ay {time}: {name}.",
+  "noNext": "Wala nang iba ngayong araw.",
+  "whichMeds": "Mga gamot ngayon: {list}.",
+  "didntGet": "Pasensya, hindi ko narinig nang malinaw. Puwede mong pindutin ang malaking button.",
+  "snoozed": "Sige. Paalalahanan kita ulit sa loob ng {min} minuto.",
+  "lowStock": "Paubos na ang {name}. Bumili o humingi na ng bago.",
+  "familyMissed": "{who}: hindi pa nakukumpirma ang gamot ng {time} ({name}).",
+  "summary": "Nakaraang {days} araw: {taken} nainom, {missed} nakaligtaan ({pct}%).",
+  "someone": "Kapamilya",
+  "aMed": "gamot",
+  "listSep": ", ",
+  "helpText": "Puwede mong sabihin: \"nainom ko na\", \"uminom na ba ako ng gamot ngayon\", \"ano ang susunod\", o \"mamaya\"."
+ },
+ "intents": {
+  "taken": [
+   "nainom ko na",
+   "nainom na",
+   "tapos na",
+   "okay na"
+  ],
+  "notYet": [
+   "hindi pa"
+  ],
+  "snooze": [
+   "mamaya",
+   "sandali",
+   "teka"
+  ],
+  "askToday": [
+   "uminom na ba ako",
+   "nainom ko na ba",
+   "nakainom na ba"
+  ],
+  "askNext": [
+   "susunod",
+   "anong oras"
+  ],
+  "askWhich": [
+   "anong gamot",
+   "aling gamot"
+  ],
+  "help": [
+   "tulong",
+   "ano ang sasabihin"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Turkish — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["tr"] = {
+ "code": "tr",
+ "meta": {
+  "name": "Türkçe",
+  "english": "Turkish",
+  "tts": "tr-TR",
+  "asr": "tr-TR",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "İlaç hatırlatıcı",
+  "tapToStart": "Başlamak için buraya dokunun",
+  "startHint": "Ekran açık kalır. Zamanı gelince sesli hatırlatırım.",
+  "takenBtn": "İçtim",
+  "snoozeBtn": "10 dakika sonra hatırlat",
+  "talkBtn": "Benimle konuşun",
+  "listening": "Dinliyorum…",
+  "nextDose": "Sıradaki",
+  "allDoneToday": "Bugünün ilaçları tamam",
+  "nothingScheduled": "Henüz ilaç eklenmedi",
+  "todayList": "Bugün",
+  "statusTaken": "İçildi",
+  "statusMissed": "Kaçırıldı",
+  "statusDue": "Şimdi",
+  "statusLater": "Sonra",
+  "settings": "Ayarlar",
+  "back": "Geri",
+  "addMed": "İlaç ekle",
+  "edit": "Düzenle",
+  "medName": "İlacın adı",
+  "times": "Saatler",
+  "addTime": "Saat ekle",
+  "stock": "Kalan tablet (isteğe bağlı)",
+  "lowStockAt": "Bu kadar kalınca uyar",
+  "photo": "Kutunun fotoğrafı",
+  "recordVoice": "Bir yakının sesini kaydet",
+  "stopRec": "Kaydı durdur",
+  "playVoice": "Dinle",
+  "removeVoice": "Kaydı sil",
+  "save": "Kaydet",
+  "delete": "Sil",
+  "language": "Dil",
+  "rate": "Konuşma hızı",
+  "repeatEvery": "Tekrar aralığı (dakika)",
+  "maxRepeats": "Tekrar sayısı",
+  "autoListen": "Her hatırlatmadan sonra cevabı dinle",
+  "family": "Aileye bildirim",
+  "familyHelp": "Bir doz kaçırılırsa ntfy (ücretsiz, açık kaynak) ile aileye mesaj gider. Aile üyeleri ntfy uygulamasını kurup aynı konuya abone olur.",
+  "familyWho": "Görünen ad (ör. Annem)",
+  "familyTopic": "Konu (uzun, gizli bir kelime)",
+  "includeNames": "Mesajda ilaç adını yaz",
+  "testAlert": "Deneme mesajı gönder",
+  "shareSummary": "Haftalık özeti paylaş",
+  "exportData": "Yedekle",
+  "importData": "Geri yükle",
+  "csv": "Geçmişi dışa aktar (CSV)",
+  "noVoice": "Bu cihazda bu dil için ses yok. Yazı görünür ve zil çalar.",
+  "noMic": "Burada sesle cevap verilemiyor. Lütfen büyük düğmeye basın.",
+  "disclaimer": "Bu uygulama yalnızca hatırlatır ve kaydeder. Tıbbi tavsiye vermez. Doktorunuzun veya eczacınızın söylediğine uyun.",
+  "saved": "Kaydedildi"
+ },
+ "say": {
+  "remind": "{name}. İlaç saatiniz geldi. İçtikten sonra \"içtim\" deyin ya da büyük yeşil düğmeye basın.",
+  "remindAgain": "Tekrar hatırlatıyorum: {name}. Lütfen için ve \"içtim\" deyin.",
+  "takenOk": "Çok güzel. Kaydettim.",
+  "earlyTaken": "Kaydettim. Bu saat {time} ilacıydı.",
+  "alreadyTaken": "İlacınızı saat {time} için zaten kaydettiniz. Şimdi başka ilaç yok.",
+  "nothingDue": "Şu an içilecek ilaç yok.",
+  "todayStatus": "Bugün {taken} kez içtiniz. {left} kez kaldı. Kaçırılan: {missed}.",
+  "allTaken": "Evet. Bugünün bütün ilaçlarını içtiniz.",
+  "nextAt": "Sıradaki saat {time}: {name}.",
+  "noNext": "Bugün başka ilaç yok.",
+  "whichMeds": "Bugünün ilaçları: {list}.",
+  "didntGet": "Kusura bakmayın, anlayamadım. Büyük düğmeye basabilirsiniz.",
+  "snoozed": "Tamam. {min} dakika sonra tekrar hatırlatırım.",
+  "lowStock": "{name} bitmek üzere. Lütfen yenisini alın.",
+  "familyMissed": "{who}: saat {time} ilacı ({name}) onaylanmadı.",
+  "summary": "Son {days} gün: {taken} içildi, {missed} kaçırıldı (%{pct}).",
+  "someone": "Yakınınız",
+  "aMed": "ilaç",
+  "listSep": ", ",
+  "helpText": "Şunları diyebilirsiniz: \"içtim\", \"bugün ilacımı içtim mi\", \"sıradaki ne\", ya da \"sonra\"."
+ },
+ "intents": {
+  "taken": [
+   "içtim",
+   "aldım",
+   "tamam"
+  ],
+  "notYet": [
+   "daha değil",
+   "henüz değil",
+   "içmedim"
+  ],
+  "snooze": [
+   "sonra",
+   "bekle",
+   "birazdan"
+  ],
+  "askToday": [
+   "içtim mi",
+   "aldım mı",
+   "bugün ilacımı"
+  ],
+  "askNext": [
+   "sıradaki",
+   "ne zaman",
+   "saat kaçta"
+  ],
+  "askWhich": [
+   "hangi ilaç",
+   "hangi ilaçlar"
+  ],
+  "help": [
+   "yardım",
+   "ne diyebilirim"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Urdu — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["ur"] = {
+ "code": "ur",
+ "meta": {
+  "name": "اردو",
+  "english": "Urdu",
+  "tts": "ur-PK",
+  "asr": "ur-PK",
+  "dir": "rtl",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "دوا کی یاد دہانی",
+  "tapToStart": "شروع کرنے کے لیے یہاں دبائیں",
+  "startHint": "اسکرین روشن رہے گی۔ وقت ہونے پر میں بول کر یاد دلاؤں گا۔",
+  "takenBtn": "میں نے لے لی",
+  "snoozeBtn": "10 منٹ بعد یاد دلائیں",
+  "talkBtn": "مجھ سے بات کریں",
+  "listening": "سن رہا ہوں…",
+  "nextDose": "اگلی",
+  "allDoneToday": "آج کی ساری دوا لے لی",
+  "nothingScheduled": "ابھی کوئی دوا شامل نہیں",
+  "todayList": "آج",
+  "statusTaken": "لے لی",
+  "statusMissed": "رہ گئی",
+  "statusDue": "ابھی",
+  "statusLater": "بعد میں",
+  "settings": "ترتیبات",
+  "back": "واپس",
+  "addMed": "دوا شامل کریں",
+  "edit": "تبدیل کریں",
+  "medName": "دوا کا نام",
+  "times": "وقت",
+  "addTime": "وقت شامل کریں",
+  "stock": "باقی گولیاں (اختیاری)",
+  "lowStockAt": "اتنی رہ جائیں تو بتائیں",
+  "photo": "دوا کے ڈبے کی تصویر",
+  "recordVoice": "گھر والوں کی آواز ریکارڈ کریں",
+  "stopRec": "ریکارڈنگ روکیں",
+  "playVoice": "چلائیں",
+  "removeVoice": "ریکارڈنگ ہٹائیں",
+  "save": "محفوظ کریں",
+  "delete": "حذف کریں",
+  "language": "زبان",
+  "rate": "بولنے کی رفتار",
+  "repeatEvery": "ہر کتنے منٹ بعد دہرائیں",
+  "maxRepeats": "کتنی بار دہرائیں",
+  "autoListen": "ہر یاد دہانی کے بعد جواب سنیں",
+  "family": "گھر والوں کو اطلاع",
+  "familyHelp": "دوا رہ جانے پر ntfy (مفت، اوپن سورس) کے ذریعے گھر والوں کو پیغام جائے گا۔ گھر والے ntfy ایپ لگا کر وہی ٹاپک سبسکرائب کریں۔",
+  "familyWho": "دکھانے والا نام (مثلاً امی)",
+  "familyTopic": "ٹاپک (لمبا خفیہ لفظ)",
+  "includeNames": "پیغام میں دوا کا نام لکھیں",
+  "testAlert": "آزمائشی پیغام بھیجیں",
+  "shareSummary": "ہفتے کا خلاصہ بھیجیں",
+  "exportData": "ڈیٹا بیک اپ",
+  "importData": "ڈیٹا بحال کریں",
+  "csv": "ریکارڈ برآمد (CSV)",
+  "noVoice": "اس آلے میں اس زبان کی آواز نہیں ہے۔ لکھائی نظر آئے گی اور گھنٹی بجے گی۔",
+  "noMic": "یہاں آواز سے جواب ممکن نہیں۔ براہ کرم بڑا بٹن دبائیں۔",
+  "disclaimer": "یہ ایپ صرف یاد دلاتی اور لکھتی ہے۔ یہ کوئی طبی مشورہ نہیں دیتی۔ ڈاکٹر یا فارماسسٹ کی ہدایت پر عمل کریں۔",
+  "saved": "محفوظ ہو گیا"
+ },
+ "say": {
+  "remind": "{name}۔ دوا کا وقت ہو گیا ہے۔ دوا لینے کے بعد \"لے لی\" کہیں، یا بڑا سبز بٹن دبائیں۔",
+  "remindAgain": "دوبارہ یاد دلا رہا ہوں: {name}۔ دوا لے کر \"لے لی\" کہیں۔",
+  "takenOk": "بہت اچھا۔ میں نے لکھ لیا۔",
+  "earlyTaken": "لکھ لیا۔ یہ {time} بجے والی دوا تھی۔",
+  "alreadyTaken": "آپ {time} بجے دوا لے چکے ہیں۔ ابھی کوئی اور دوا نہیں۔",
+  "nothingDue": "ابھی کوئی دوا نہیں لینی۔",
+  "todayStatus": "آج آپ نے {taken} بار دوا لی۔ {left} بار باقی ہے۔ {missed} بار رہ گئی۔",
+  "allTaken": "جی ہاں، آج کی ساری دوا لے لی ہے۔",
+  "nextAt": "اگلی دوا {time} بجے: {name}۔",
+  "noNext": "آج اور کچھ نہیں۔",
+  "whichMeds": "آج کی دوائیں: {list}۔",
+  "didntGet": "معاف کیجیے، ٹھیک سے سنائی نہیں دیا۔ آپ بڑا بٹن دبا سکتے ہیں۔",
+  "snoozed": "ٹھیک ہے۔ {min} منٹ بعد پھر یاد دلاؤں گا۔",
+  "lowStock": "{name} ختم ہونے والی ہے۔ براہ کرم اور منگوا لیں۔",
+  "familyMissed": "{who}: {time} بجے کی دوا ({name}) لینے کی تصدیق نہیں ہوئی۔",
+  "summary": "پچھلے {days} دن: {taken} بار لی، {missed} بار رہ گئی ({pct}%)۔",
+  "someone": "گھر کا فرد",
+  "aMed": "دوا",
+  "listSep": "، ",
+  "helpText": "آپ کہہ سکتے ہیں: \"لے لی\"، \"کیا میں نے آج دوا لی\"، \"اگلی دوا کب\"، یا \"بعد میں\"۔"
+ },
+ "intents": {
+  "taken": [
+   "لے لی",
+   "لے لیا",
+   "کھا لی",
+   "کھا لیا",
+   "ہو گیا"
+  ],
+  "notYet": [
+   "ابھی نہیں",
+   "نہیں لی"
+  ],
+  "snooze": [
+   "بعد میں",
+   "رکو",
+   "تھوڑی دیر"
+  ],
+  "askToday": [
+   "کیا میں نے",
+   "دوا لی کیا",
+   "لی یا نہیں"
+  ],
+  "askNext": [
+   "اگلی",
+   "کب لینی",
+   "کتنے بجے"
+  ],
+  "askWhich": [
+   "کون سی دوا",
+   "کونسی دوا"
+  ],
+  "help": [
+   "مدد",
+   "کیا کہوں"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Vietnamese — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["vi"] = {
+ "code": "vi",
+ "meta": {
+  "name": "Tiếng Việt",
+  "english": "Vietnamese",
+  "tts": "vi-VN",
+  "asr": "vi-VN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "Nhắc uống thuốc",
+  "tapToStart": "Chạm vào đây để bắt đầu",
+  "startHint": "Màn hình sẽ luôn sáng. Đến giờ tôi sẽ nói để nhắc.",
+  "takenBtn": "Tôi uống rồi",
+  "snoozeBtn": "Nhắc lại sau 10 phút",
+  "talkBtn": "Nói với tôi",
+  "listening": "Đang nghe…",
+  "nextDose": "Tiếp theo",
+  "allDoneToday": "Hôm nay đã uống đủ thuốc",
+  "nothingScheduled": "Chưa có thuốc nào",
+  "todayList": "Hôm nay",
+  "statusTaken": "Đã uống",
+  "statusMissed": "Quên",
+  "statusDue": "Bây giờ",
+  "statusLater": "Lát nữa",
+  "settings": "Cài đặt",
+  "back": "Quay lại",
+  "addMed": "Thêm thuốc",
+  "edit": "Sửa",
+  "medName": "Tên thuốc",
+  "times": "Giờ uống",
+  "addTime": "Thêm giờ",
+  "stock": "Số viên còn lại (không bắt buộc)",
+  "lowStockAt": "Báo khi còn",
+  "photo": "Ảnh hộp thuốc",
+  "recordVoice": "Ghi âm giọng người nhà",
+  "stopRec": "Dừng ghi âm",
+  "playVoice": "Phát",
+  "removeVoice": "Xóa ghi âm",
+  "save": "Lưu",
+  "delete": "Xóa",
+  "language": "Ngôn ngữ",
+  "rate": "Tốc độ nói",
+  "repeatEvery": "Nhắc lại sau mỗi (phút)",
+  "maxRepeats": "Số lần nhắc lại",
+  "autoListen": "Nghe câu trả lời sau mỗi lần nhắc",
+  "family": "Báo cho gia đình",
+  "familyHelp": "Nếu quên uống, tin nhắn sẽ gửi cho gia đình qua ntfy (miễn phí, mã nguồn mở). Người nhà cài ứng dụng ntfy và theo dõi cùng một chủ đề.",
+  "familyWho": "Tên hiển thị (vd. Mẹ)",
+  "familyTopic": "Chủ đề (một từ bí mật dài)",
+  "includeNames": "Ghi tên thuốc trong tin nhắn",
+  "testAlert": "Gửi tin nhắn thử",
+  "shareSummary": "Chia sẻ tóm tắt tuần",
+  "exportData": "Sao lưu dữ liệu",
+  "importData": "Khôi phục dữ liệu",
+  "csv": "Xuất lịch sử (CSV)",
+  "noVoice": "Máy này không có giọng đọc cho ngôn ngữ này. Chữ vẫn hiện và chuông sẽ kêu.",
+  "noMic": "Ở đây không dùng được giọng nói. Hãy bấm nút lớn.",
+  "disclaimer": "Ứng dụng này chỉ nhắc và ghi lại. Không đưa ra lời khuyên y tế. Hãy làm theo bác sĩ hoặc dược sĩ.",
+  "saved": "Đã lưu"
+ },
+ "say": {
+  "remind": "{name}. Đến giờ uống thuốc rồi. Uống xong hãy nói \"uống rồi\", hoặc bấm nút xanh lớn.",
+  "remindAgain": "Nhắc lại lần nữa: {name}. Uống xong hãy nói \"uống rồi\".",
+  "takenOk": "Tốt lắm. Tôi đã ghi lại.",
+  "earlyTaken": "Đã ghi lại. Đó là thuốc của {time}.",
+  "alreadyTaken": "Bạn đã ghi uống thuốc lúc {time}. Bây giờ không có thuốc nào nữa.",
+  "nothingDue": "Bây giờ không có thuốc cần uống.",
+  "todayStatus": "Hôm nay đã uống {taken} lần. Còn {left} lần. Quên {missed} lần.",
+  "allTaken": "Rồi. Hôm nay đã uống đủ thuốc.",
+  "nextAt": "Lần tiếp theo lúc {time}: {name}.",
+  "noNext": "Hôm nay không còn nữa.",
+  "whichMeds": "Thuốc hôm nay: {list}.",
+  "didntGet": "Xin lỗi, tôi nghe không rõ. Bạn có thể bấm nút lớn.",
+  "snoozed": "Được. Tôi sẽ nhắc lại sau {min} phút.",
+  "lowStock": "{name} sắp hết. Hãy mua thêm hoặc xin đơn mới.",
+  "familyMissed": "{who}: thuốc lúc {time} ({name}) chưa được xác nhận đã uống.",
+  "summary": "{days} ngày qua: uống {taken} lần, quên {missed} lần ({pct}%).",
+  "someone": "Người nhà",
+  "aMed": "thuốc",
+  "listSep": ", ",
+  "helpText": "Bạn có thể nói: \"uống rồi\", \"hôm nay tôi uống thuốc chưa\", \"lần sau lúc mấy giờ\", hoặc \"lát nữa\"."
+ },
+ "intents": {
+  "taken": [
+   "uống rồi",
+   "đã uống",
+   "xong rồi",
+   "uống xong"
+  ],
+  "notYet": [
+   "chưa uống"
+  ],
+  "snooze": [
+   "lát nữa",
+   "chờ chút",
+   "để sau"
+  ],
+  "askToday": [
+   "uống thuốc chưa",
+   "uống chưa",
+   "đã uống chưa"
+  ],
+  "askNext": [
+   "tiếp theo",
+   "mấy giờ",
+   "lần sau"
+  ],
+  "askWhich": [
+   "thuốc gì",
+   "thuốc nào"
+  ],
+  "help": [
+   "giúp",
+   "nói gì"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Cantonese (Traditional) — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["yue"] = {
+ "code": "yue",
+ "meta": {
+  "name": "粵語（繁體）",
+  "english": "Cantonese (Traditional)",
+  "tts": "zh-HK",
+  "asr": "zh-HK",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "食藥提醒",
+  "tapToStart": "撳呢度開始",
+  "startHint": "螢幕會一直著住，夠鐘我會出聲提你。",
+  "takenBtn": "我食咗",
+  "snoozeBtn": "10分鐘後再提",
+  "talkBtn": "同我講",
+  "listening": "聽緊…",
+  "nextDose": "下一次",
+  "allDoneToday": "今日啲藥食晒喇",
+  "nothingScheduled": "未設定藥",
+  "todayList": "今日",
+  "statusTaken": "食咗",
+  "statusMissed": "漏咗",
+  "statusDue": "而家",
+  "statusLater": "遲啲",
+  "settings": "設定",
+  "back": "返回",
+  "addMed": "加藥",
+  "edit": "修改",
+  "medName": "藥名",
+  "times": "食藥時間",
+  "addTime": "加一個時間",
+  "stock": "剩幾粒（可以唔填）",
+  "lowStockAt": "剩幾粒就提我",
+  "photo": "藥盒相",
+  "recordVoice": "錄一段屋企人把聲",
+  "stopRec": "停止錄音",
+  "playVoice": "播放",
+  "removeVoice": "刪除錄音",
+  "save": "儲存",
+  "delete": "刪除",
+  "language": "語言",
+  "rate": "講嘢速度",
+  "repeatEvery": "隔幾分鐘再提",
+  "maxRepeats": "最多再提幾次",
+  "autoListen": "每次提完自動聽回應",
+  "family": "屋企人通知",
+  "familyHelp": "漏食會經 ntfy（免費開源）推送訊息畀屋企人。屋企人裝 ntfy，訂閱同一個頻道名就得。",
+  "familyWho": "稱呼（例如：媽咪）",
+  "familyTopic": "頻道名（一串難估嘅字母）",
+  "includeNames": "訊息寫埋藥名",
+  "testAlert": "發測試訊息",
+  "shareSummary": "分享一星期情況",
+  "exportData": "備份",
+  "importData": "還原",
+  "csv": "匯出紀錄（CSV）",
+  "noVoice": "部機冇呢種語言嘅語音，會顯示文字同響鈴。",
+  "noMic": "呢度用唔到語音輸入，請撳大掣。",
+  "disclaimer": "呢個軟件只係提醒同記錄，唔會畀任何用藥建議。請跟醫生或藥劑師指示。",
+  "saved": "儲存咗"
+ },
+ "say": {
+  "remind": "{name}，夠鐘食藥喇。食完講「食咗」，或者撳綠色大掣。",
+  "remindAgain": "再提你一次：{name}，記得食，食完講「食咗」。",
+  "takenOk": "好，記低咗喇。",
+  "earlyTaken": "記低咗，呢個係{time}嗰餐嘅藥。",
+  "alreadyTaken": "你{time}已經記咗食藥，而家唔使食。",
+  "nothingDue": "而家冇藥要食。",
+  "todayStatus": "今日食咗{taken}次，仲有{left}次，漏咗{missed}次。",
+  "allTaken": "食咗，今日啲藥食晒喇。",
+  "nextAt": "下一次係{time}，{name}。",
+  "noNext": "今日冇喇。",
+  "whichMeds": "今日要食嘅藥有：{list}。",
+  "didntGet": "聽唔清楚，你可以撳大掣。",
+  "snoozed": "好，{min}分鐘後再提你。",
+  "lowStock": "{name}就食完，記得去攞藥。",
+  "familyMissed": "{who}：{time}嘅藥（{name}）仲未確認食咗。",
+  "summary": "最近{days}日：食咗{taken}次，漏咗{missed}次（{pct}%）。",
+  "someone": "屋企人",
+  "aMed": "藥",
+  "listSep": "、",
+  "helpText": "你可以講：「食咗」、「今日食咗藥未」、「下一次幾點」，或者「等陣」。"
+ },
+ "intents": {
+  "taken": [
+   "食咗",
+   "食完",
+   "食左",
+   "食咗喇",
+   "吃了"
+  ],
+  "notYet": [
+   "未食",
+   "仲未"
+  ],
+  "snooze": [
+   "等陣",
+   "遲啲",
+   "一陣"
+  ],
+  "askToday": [
+   "食咗藥未",
+   "食咗未",
+   "有冇食"
+  ],
+  "askNext": [
+   "下一次",
+   "幾點食",
+   "幾時食"
+  ],
+  "askWhich": [
+   "咩藥",
+   "邊啲藥",
+   "食邊隻"
+  ],
+  "help": [
+   "幫助",
+   "講咩"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Chinese (Simplified) — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["zh-CN"] = {
+ "code": "zh-CN",
+ "meta": {
+  "name": "中文（简体）",
+  "english": "Chinese (Simplified)",
+  "tts": "zh-CN",
+  "asr": "zh-CN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "吃药提醒",
+  "tapToStart": "点这里开始",
+  "startHint": "屏幕会一直亮着，到时间我会开口提醒。",
+  "takenBtn": "我吃了",
+  "snoozeBtn": "10分钟后再提醒",
+  "talkBtn": "跟我说话",
+  "listening": "正在听…",
+  "nextDose": "下一次",
+  "allDoneToday": "今天的药都吃完了",
+  "nothingScheduled": "还没有设置药",
+  "todayList": "今天",
+  "statusTaken": "已吃",
+  "statusMissed": "漏吃",
+  "statusDue": "现在",
+  "statusLater": "稍后",
+  "settings": "设置",
+  "back": "返回",
+  "addMed": "添加药品",
+  "edit": "修改",
+  "medName": "药名",
+  "times": "吃药时间",
+  "addTime": "加一个时间",
+  "stock": "剩余片数（可不填）",
+  "lowStockAt": "剩几片时提醒",
+  "photo": "药盒照片",
+  "recordVoice": "录一段家人的声音",
+  "stopRec": "停止录音",
+  "playVoice": "播放",
+  "removeVoice": "删除录音",
+  "save": "保存",
+  "delete": "删除",
+  "language": "语言",
+  "rate": "说话速度",
+  "repeatEvery": "隔几分钟再提醒",
+  "maxRepeats": "最多再提醒几次",
+  "autoListen": "每次提醒后自动听回答",
+  "family": "家人提醒",
+  "familyHelp": "漏吃时，通过 ntfy（免费开源）推送消息给家人。家人在手机装 ntfy，订阅同一个频道名即可。",
+  "familyWho": "显示的称呼（如：妈妈）",
+  "familyTopic": "频道名（一串不容易被猜到的字母）",
+  "includeNames": "消息里写上药名",
+  "testAlert": "发一条测试消息",
+  "shareSummary": "分享一周情况",
+  "exportData": "备份数据",
+  "importData": "恢复数据",
+  "csv": "导出记录（CSV）",
+  "noVoice": "这台设备没有这种语言的语音包，会显示文字并响提示音。",
+  "noMic": "这里用不了语音输入，请按大按钮。",
+  "disclaimer": "本软件只负责提醒和记录，不提供任何用药建议。请遵医嘱或咨询药师。",
+  "saved": "已保存"
+ },
+ "say": {
+  "remind": "{name}，该吃药了。吃完请说“吃了”，或者按绿色大按钮。",
+  "remindAgain": "再提醒一次：{name}，请吃药，吃完说“吃了”。",
+  "takenOk": "好的，已经记下了。",
+  "earlyTaken": "记下了，这是{time}那一顿的药。",
+  "alreadyTaken": "您{time}已经记过吃药了，现在没有要吃的。",
+  "nothingDue": "现在没有要吃的药。",
+  "todayStatus": "今天已经吃了{taken}次，还有{left}次，漏了{missed}次。",
+  "allTaken": "吃了，今天的药都吃完了。",
+  "nextAt": "下一次是{time}，{name}。",
+  "noNext": "今天没有要吃的了。",
+  "whichMeds": "今天要吃的药有：{list}。",
+  "didntGet": "没听清楚，您也可以按大按钮。",
+  "snoozed": "好的，{min}分钟后再提醒您。",
+  "lowStock": "{name}快吃完了，记得去配药。",
+  "familyMissed": "{who}：{time}的药（{name}）还没有确认吃。",
+  "summary": "最近{days}天：吃了{taken}次，漏了{missed}次（{pct}%）。",
+  "someone": "家人",
+  "aMed": "药",
+  "listSep": "、",
+  "helpText": "您可以说：“吃了”、“今天吃药了吗”、“下一次什么时候”，或者“等一下”。"
+ },
+ "intents": {
+  "taken": [
+   "吃了",
+   "吃过了",
+   "吃完了",
+   "已经吃",
+   "好了",
+   "吃啦"
+  ],
+  "notYet": [
+   "还没",
+   "没吃",
+   "等会"
+  ],
+  "snooze": [
+   "等一下",
+   "等一会",
+   "晚点",
+   "待会",
+   "一会儿再"
+  ],
+  "askToday": [
+   "吃药了吗",
+   "吃了吗",
+   "吃了没",
+   "有没有吃",
+   "吃没吃"
+  ],
+  "askNext": [
+   "下一次",
+   "下次",
+   "几点吃",
+   "什么时候吃"
+  ],
+  "askWhich": [
+   "什么药",
+   "哪些药",
+   "吃哪个",
+   "哪种药"
+  ],
+  "help": [
+   "帮助",
+   "怎么说",
+   "能说什么"
+  ]
+ }
+};
+
+</script>
+<script>
+/* Language pack: Singapore Chinese–English mix — to add a language, copy this file, translate the values, keep the {placeholders}. */
+(self.MED_LANGS = self.MED_LANGS || {})["zh-SG"] = {
+ "code": "zh-SG",
+ "meta": {
+  "name": "新加坡华语（中英夹杂）",
+  "english": "Singapore Chinese–English mix",
+  "tts": "zh-CN",
+  "asr": "zh-CN",
+  "dir": "ltr",
+  "review": "AI-drafted; native-speaker review welcome"
+ },
+ "ui": {
+  "title": "吃药 reminder",
+  "tapToStart": "Tap 这里 start",
+  "startHint": "Screen 会一直亮，时间到我会讲给你听。",
+  "takenBtn": "吃了 Done",
+  "snoozeBtn": "10 分钟后再 remind",
+  "talkBtn": "跟我讲",
+  "listening": "在听…",
+  "nextDose": "Next",
+  "allDoneToday": "今天全部吃完了，OK!",
+  "nothingScheduled": "还没有 set 药",
+  "todayList": "今天",
+  "statusTaken": "吃了",
+  "statusMissed": "Miss 了",
+  "statusDue": "现在",
+  "statusLater": "等下",
+  "settings": "Settings",
+  "back": "返回",
+  "addMed": "Add 药",
+  "edit": "Edit",
+  "medName": "药名",
+  "times": "时间",
+  "addTime": "加 time",
+  "stock": "剩几粒（可以不填）",
+  "lowStockAt": "剩几粒时提醒",
+  "photo": "药盒 photo",
+  "recordVoice": "录家人的声音",
+  "stopRec": "Stop 录音",
+  "playVoice": "Play",
+  "removeVoice": "删录音",
+  "save": "Save",
+  "delete": "Delete",
+  "language": "Language 语言",
+  "rate": "讲话速度",
+  "repeatEvery": "隔几分钟再 remind",
+  "maxRepeats": "最多 remind 几次",
+  "autoListen": "每次 remind 后自动听回答",
+  "family": "家人 alert",
+  "familyHelp": "Miss 了药会用 ntfy（免费 open source）push 给家人。家人装 ntfy app，subscribe 同一个 topic 就可以。",
+  "familyWho": "称呼（例如 Mummy）",
+  "familyTopic": "Topic 名（难猜的一串字母）",
+  "includeNames": "Message 里写药名",
+  "testAlert": "Send test message",
+  "shareSummary": "Share 一个礼拜的情况",
+  "exportData": "Backup",
+  "importData": "Restore",
+  "csv": "Export 记录（CSV）",
+  "noVoice": "这部机没有这个语言的 voice，会显示字和响铃。",
+  "noMic": "这里不能用 voice，请按大 button。",
+  "disclaimer": "这个 app 只是提醒和记录，不会给 medical advice。请听 doctor 或药剂师的。",
+  "saved": "Saved 了"
+ },
+ "say": {
+  "remind": "{name}，要吃药了哦。吃完讲“吃了”或者 done，或者按绿色大 button。",
+  "remindAgain": "再 remind 一次：{name}，记得吃哦，吃完讲 done。",
+  "takenOk": "好，记下了，very good!",
+  "earlyTaken": "记下了，这是{time}那餐的药。",
+  "alreadyTaken": "你{time}已经吃过了哦，现在不用再吃。",
+  "nothingDue": "现在没有药要吃。",
+  "todayStatus": "今天吃了{taken}次，还有{left}次，miss 了{missed}次。",
+  "allTaken": "吃了，今天全部 done 了。",
+  "nextAt": "Next 是{time}，{name}。",
+  "noNext": "今天没有了。",
+  "whichMeds": "今天的药有：{list}。",
+  "didntGet": "Sorry，听不清楚，你可以按大 button。",
+  "snoozed": "OK，{min}分钟后再 remind 你。",
+  "lowStock": "{name}快吃完了，记得去 clinic 拿药。",
+  "familyMissed": "{who}：{time}的药（{name}）还没 confirm 吃。",
+  "summary": "最近{days}天：吃了{taken}次，miss 了{missed}次（{pct}%）。",
+  "someone": "家人",
+  "aMed": "药",
+  "listSep": "、",
+  "helpText": "你可以讲：“吃了”、done、“今天吃了吗”、“next 几点”，或者“等一下”。"
+ },
+ "intents": {
+  "taken": [
+   "吃了",
+   "吃过了",
+   "吃完了",
+   "done",
+   "taken",
+   "ok already",
+   "eat already",
+   "dah makan",
+   "好了"
+  ],
+  "notYet": [
+   "还没",
+   "not yet",
+   "belum"
+  ],
+  "snooze": [
+   "等一下",
+   "later",
+   "wait",
+   "晚点",
+   "jap"
+  ],
+  "askToday": [
+   "吃了吗",
+   "吃了没",
+   "有没有吃",
+   "did i take"
+  ],
+  "askNext": [
+   "next",
+   "下一次",
+   "几点吃"
+  ],
+  "askWhich": [
+   "什么药",
+   "which medicine",
+   "哪些药"
+  ],
+  "help": [
+   "help",
+   "帮助",
+   "怎样讲"
+  ]
+ }
+};
+
+</script>
+<script>
+/*! MedVoice core logic — MIT License. Pure functions, no DOM, so they can be tested in Node.
+ * This tool only REMINDS and RECORDS. It never gives dosing or medical advice. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.MedCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const pad = n => String(n).padStart(2, '0');
+  const dateKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const nowMin = d => d.getHours() * 60 + d.getMinutes();
+
+  function defaultState() {
+    return {
+      version: 1,
+      meds: [],          // {id,name,times:['08:00'],photo,hasVoice,stock,lowStockAt,active}
+      log: [],           // {medId,date,time,status:'taken'|'missed'|'skipped',at}
+      settings: {
+        lang: '', rate: 0.85, volume: 1,
+        repeatEveryMin: 5, maxRepeats: 3,       // re-remind, then mark missed
+        earlyWindowMin: 60,                     // "taken" up to 60 min early logs the next dose
+        doubleGuardMin: 180,                    // warn if "taken" again within 3 h with nothing due
+        autoListen: true,
+        family: { enabled: false, server: 'https://ntfy.sh', topic: '', who: '', includeNames: false }
+      }
+    };
+  }
+
+  function findLog(state, medId, date, time) {
+    return state.log.find(l => l.medId === medId && l.date === date && l.time === time);
+  }
+
+  /** All doses for a date with their status. */
+  function dosesForDay(state, now) {
+    const date = dateKey(now), m = nowMin(now), out = [];
+    for (const med of state.meds) {
+      if (med.active === false) continue;
+      for (const time of [...med.times].sort()) {
+        const l = findLog(state, med.id, date, time);
+        let status = l ? l.status : (toMin(time) <= m ? 'due' : 'later');
+        out.push({ medId: med.id, name: med.name, time, date, status, at: l && l.at });
+      }
+    }
+    return out.sort((a, b) => a.time.localeCompare(b.time) || a.name.localeCompare(b.name));
+  }
+
+  const dueNow = (state, now) => dosesForDay(state, now).filter(d => d.status === 'due');
+
+  function nextDose(state, now) {
+    return dosesForDay(state, now).find(d => d.status === 'later') || null;
+  }
+
+  /**
+   * Decide what to do for one due dose. `track` = {count, lastAt(ms)} of reminders already spoken.
+   * Returns 'remind' | 'wait' | 'missed'.
+   */
+  function reminderAction(dose, track, now, settings) {
+    const t = track || { count: 0, lastAt: 0 };
+    if (t.count === 0) return 'remind';
+    const since = (now.getTime() - t.lastAt) / 60000;
+    if (since < settings.repeatEveryMin) return 'wait';
+    return t.count <= settings.maxRepeats ? 'remind' : 'missed';
+  }
+
+  function addLog(state, dose, status, now) {
+    if (findLog(state, dose.medId, dose.date, dose.time)) return false;
+    state.log.push({ medId: dose.medId, date: dose.date, time: dose.time, status, at: now.getTime() });
+    if (status === 'taken') {
+      const med = state.meds.find(x => x.id === dose.medId);
+      if (med && typeof med.stock === 'number' && med.stock > 0) med.stock -= 1;
+    }
+    return true;
+  }
+
+  /**
+   * The older person says "taken" or taps the big button.
+   * Result kinds: 'taken' (logged due doses), 'early' (logged a dose that was close),
+   * 'already' (nothing due, a dose was logged recently — double-dose guard), 'none'.
+   */
+  function confirmTaken(state, now, medId) {
+    const s = state.settings;
+    let due = dueNow(state, now);
+    if (medId) due = due.filter(d => d.medId === medId);
+    if (due.length) { due.forEach(d => addLog(state, d, 'taken', now)); return { kind: 'taken', doses: due }; }
+    const nx = dosesForDay(state, now).filter(d => d.status === 'later' && (!medId || d.medId === medId));
+    const soon = nx.filter(d => toMin(d.time) - nowMin(now) <= s.earlyWindowMin);
+    if (soon.length) {
+      const t0 = soon[0].time, batch = soon.filter(d => d.time === t0);
+      batch.forEach(d => addLog(state, d, 'taken', now));
+      return { kind: 'early', doses: batch };
+    }
+    const recent = state.log.filter(l => l.status === 'taken' && now.getTime() - l.at <= s.doubleGuardMin * 60000)
+      .sort((a, b) => b.at - a.at)[0];
+    if (recent) return { kind: 'already', at: recent.at, medId: recent.medId };
+    return { kind: 'none' };
+  }
+
+  function lowStock(state) {
+    return state.meds.filter(m => m.active !== false && typeof m.stock === 'number' &&
+      typeof m.lowStockAt === 'number' && m.stock <= m.lowStockAt);
+  }
+
+  /** Normalise speech text for matching: lower case, strip punctuation and spaces. */
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFKC')
+      .replace(/[\s.,!?;:¿¡'"“”‘’`。，、！？；：…\-–—()（）\[\]]/g, '');
+  }
+
+  // Questions are checked first: in Chinese "吃了吗" contains "吃了".
+  const INTENT_ORDER = ['askToday', 'askNext', 'askWhich', 'help', 'snooze', 'notYet', 'taken'];
+
+  function matchIntent(text, pack) {
+    const n = norm(text);
+    if (!n) return null;
+    const isQ = /[?？؟]/.test(text);
+    for (const intent of INTENT_ORDER) {
+      if (intent === 'taken' && isQ) continue;
+      const words = (pack.intents && pack.intents[intent]) || [];
+      for (const w of words) { const k = norm(w); if (k && n.includes(k)) return intent; }
+    }
+    return null;
+  }
+
+  function fill(tpl, vars) {
+    return String(tpl).replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? vars[k] : ''));
+  }
+
+  function joinList(items, pack) {
+    const sep = (pack.say && pack.say.listSep) || ', ';
+    return items.join(sep);
+  }
+
+  /** Spoken answer for "did I take my medicine today?" */
+  function answerToday(state, now, pack) {
+    const doses = dosesForDay(state, now);
+    const taken = doses.filter(d => d.status === 'taken').length;
+    const left = doses.filter(d => d.status === 'due' || d.status === 'later').length;
+    const missed = doses.filter(d => d.status === 'missed').length;
+    if (!doses.length) return pack.say.noNext;
+    if (left === 0 && missed === 0) return pack.say.allTaken;
+    return fill(pack.say.todayStatus, { taken, left, missed });
+  }
+
+  function answerNext(state, now, pack) {
+    const due = dueNow(state, now);
+    if (due.length) return fill(pack.say.remind, { name: joinList([...new Set(due.map(d => d.name))], pack), time: due[0].time });
+    const nx = nextDose(state, now);
+    if (!nx) return pack.say.noNext;
+    const names = dosesForDay(state, now).filter(d => d.status === 'later' && d.time === nx.time).map(d => d.name);
+    return fill(pack.say.nextAt, { time: nx.time, name: joinList(names, pack) });
+  }
+
+  function answerWhich(state, now, pack) {
+    const names = state.meds.filter(m => m.active !== false && m.times.length).map(m => m.name);
+    if (!names.length) return pack.say.noNext;
+    return fill(pack.say.whichMeds, { list: joinList(names, pack) });
+  }
+
+  /** Adherence over the last `days` days (including today's finished doses). */
+  function adherence(state, now, days) {
+    const from = new Date(now); from.setDate(from.getDate() - (days - 1));
+    const fromKey = dateKey(from), toKey = dateKey(now);
+    const inRange = state.log.filter(l => l.date >= fromKey && l.date <= toKey);
+    const taken = inRange.filter(l => l.status === 'taken').length;
+    const missed = inRange.filter(l => l.status === 'missed').length;
+    const total = taken + missed;
+    return { taken, missed, total, pct: total ? Math.round((taken / total) * 100) : null };
+  }
+
+  /** Family message. Medication names are left out unless the user opted in. */
+  function familyMessage(kind, dose, state, pack) {
+    const f = state.settings.family;
+    const who = f.who || pack.say.someone || '';
+    let tpl = pack.say.familyMissed;
+    if (!f.includeNames) tpl = tpl.replace(/\s*[(（]\{name\}[)）]/, '');   // keep medicine names private by default
+    if (kind === 'missed') return fill(tpl, { who, time: dose.time, name: dose && dose.name });
+    return '';
+  }
+
+  function summaryText(state, now, pack, days) {
+    const a = adherence(state, now, days || 7);
+    return fill(pack.say.summary, { days: days || 7, taken: a.taken, missed: a.missed, pct: a.pct == null ? '-' : a.pct });
+  }
+
+  function toCSV(state) {
+    const names = Object.fromEntries(state.meds.map(m => [m.id, m.name]));
+    const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const rows = [['date', 'scheduled', 'medication', 'status', 'recorded_at']];
+    for (const l of [...state.log].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)))
+      rows.push([l.date, l.time, names[l.medId] || l.medId, l.status, new Date(l.at).toISOString()]);
+    return rows.map(r => r.map(esc).join(',')).join('\n');
+  }
+
+  /** Mark every due dose from previous days as missed (app was closed). */
+  function closeOldDays(state, now) {
+    const today = dateKey(now); let n = 0;
+    // only look back 2 days to avoid inventing history
+    for (let back = 1; back <= 2; back++) {
+      const d = new Date(now); d.setDate(d.getDate() - back); d.setHours(23, 59, 0, 0);
+      const key = dateKey(d);
+      if (key >= today) continue;
+      for (const med of state.meds) {
+        if (med.active === false || !med.createdAt || med.createdAt > d.getTime()) continue;
+        for (const time of med.times) if (!findLog(state, med.id, key, time)) {
+          state.log.push({ medId: med.id, date: key, time, status: 'missed', at: d.getTime(), auto: true }); n++;
+        }
+      }
+    }
+    return n;
+  }
+
+  function validTime(t) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
+
+  return { defaultState, dosesForDay, dueNow, nextDose, reminderAction, addLog, confirmTaken, lowStock,
+    norm, matchIntent, fill, answerToday, answerNext, answerWhich, adherence, familyMessage, summaryText,
+    toCSV, closeOldDays, validTime, dateKey, hm, INTENT_ORDER };
+});
+
+</script>
+<script>
+/*! MedVoice app — MIT License. Reminds and records only; never gives dosing or medical advice. */
+(function () {
+  'use strict';
+  const C = window.MedCore, LANGS = window.MED_LANGS || {};
+  const $ = id => document.getElementById(id);
+  const KEY = 'medvoice.state.v1';
+  let state = load(), pack = LANGS.en, track = {}, listening = false, editing = null, recorder = null;
+
+  // ---------- storage ----------
+  function load() {
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.meds) return merge(C.defaultState(), s); } catch (e) {}
+    return C.defaultState();
+  }
+  function merge(d, s) { s.settings = Object.assign(d.settings, s.settings || {}); s.settings.family = Object.assign(C.defaultState().settings.family, s.settings.family || {}); return s; }
+  function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  // voices recorded by family are kept in IndexedDB (too big for localStorage)
+  const idb = () => new Promise((res, rej) => { const r = indexedDB.open('medvoice', 1); r.onupgradeneeded = () => r.result.createObjectStore('voices'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  async function voicePut(id, blob) { const db = await idb(); return new Promise(r => { const t = db.transaction('voices', 'readwrite'); t.objectStore('voices').put(blob, id); t.oncomplete = r; }); }
+  async function voiceGet(id) { const db = await idb(); return new Promise(r => { const q = db.transaction('voices').objectStore('voices').get(id); q.onsuccess = () => r(q.result || null); q.onerror = () => r(null); }); }
+  async function voiceDel(id) { const db = await idb(); return new Promise(r => { const t = db.transaction('voices', 'readwrite'); t.objectStore('voices').delete(id); t.oncomplete = r; }); }
+
+  // ---------- language ----------
+  function pickLang() {
+    if (state.settings.lang && LANGS[state.settings.lang]) return state.settings.lang;
+    const prefs = (navigator.languages || [navigator.language || 'en']).map(l => l.toLowerCase());
+    for (const l of prefs) {
+      if (l === 'zh-sg') return 'zh-SG';
+      if (l === 'zh-hk' || l === 'zh-mo' || l.startsWith('yue')) return 'yue';
+      if (l.startsWith('zh')) return 'zh-CN';
+      if (l.startsWith('fil')) return 'tl';
+      const exact = Object.keys(LANGS).find(k => k.toLowerCase() === l); if (exact) return exact;
+      const base = l.split('-')[0]; if (LANGS[base]) return base;
+    }
+    return 'en';
+  }
+  function applyLang(code) {
+    pack = LANGS[code] || LANGS.en;
+    document.documentElement.lang = pack.meta.tts; document.documentElement.dir = pack.meta.dir || 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = pack.ui[el.dataset.i18n] || LANGS.en.ui[el.dataset.i18n]; if (v != null) el.textContent = v; });
+    document.title = pack.ui.title;
+    $('openSettings').title = $('openSettings').ariaLabel = pack.ui.settings;
+    checkVoice(); render();
+  }
+  function fillLangSelect(sel) {
+    sel.innerHTML = '';
+    Object.keys(LANGS).sort((a, b) => LANGS[a].meta.english.localeCompare(LANGS[b].meta.english)).forEach(k => {
+      const o = document.createElement('option'); o.value = k; o.textContent = LANGS[k].meta.name + ' · ' + LANGS[k].meta.english; sel.appendChild(o);
+    });
+    sel.value = pack.code;
+  }
+
+  // ---------- speech out ----------
+  let audioCtx = null;
+  function chime() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      [660, 880].forEach((f, i) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination);
+        const t = audioCtx.currentTime + i * 0.35; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.start(t); o.stop(t + 0.32); });
+    } catch (e) {}
+    return new Promise(r => setTimeout(r, 750));
+  }
+  function voiceFor(lang) {
+    const vs = speechSynthesis.getVoices(), l = lang.toLowerCase(), base = l.split('-')[0];
+    return vs.find(v => v.lang.toLowerCase().replace('_', '-') === l) || vs.find(v => v.lang.toLowerCase().startsWith(base)) || null;
+  }
+  function checkVoice() {
+    if (!('speechSynthesis' in window)) { $('voiceWarn').classList.remove('hidden'); return; }
+    const ok = !!voiceFor(pack.meta.tts); $('voiceWarn').classList.toggle('hidden', ok || speechSynthesis.getVoices().length === 0);
+  }
+  function say(text) {
+    showHeard(text);
+    return new Promise(res => {
+      if (!('speechSynthesis' in window)) return res();
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = pack.meta.tts; u.rate = state.settings.rate; u.volume = state.settings.volume;
+      const v = voiceFor(pack.meta.tts); if (v) u.voice = v;
+      u.onend = u.onerror = () => res(); speechSynthesis.speak(u);
+      setTimeout(res, 20000);
+    });
+  }
+  async function playClip(medId) {
+    const b = await voiceGet(medId); if (!b) return;
+    await new Promise(res => { const a = new Audio(URL.createObjectURL(b)); a.onended = a.onerror = res; a.play().catch(res); });
+  }
+
+  // ---------- speech in ----------
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function listen(ms) {
+    if (!SR) { toast(pack.ui.noMic); return; }
+    if (listening) return;
+    const r = new SR(); r.lang = pack.meta.asr; r.interimResults = false; r.maxAlternatives = 3; listening = true;
+    $('talkLabel').textContent = pack.ui.listening;
+    let handled = false;
+    r.onresult = e => {
+      const alts = [...e.results[0]].map(a => a.transcript);
+      let intent = null; for (const t of alts) { intent = C.matchIntent(t, pack); if (intent) break; }
+      handled = true; $('heard').textContent = '“' + alts[0] + '”'; handleIntent(intent);
+    };
+    r.onerror = () => {}; r.onend = () => { listening = false; $('talkLabel').textContent = pack.ui.talkBtn; };
+    try { r.start(); } catch (e) { listening = false; }
+    if (ms) setTimeout(() => { try { r.stop(); } catch (e) {} }, ms);
+  }
+
+  async function handleIntent(intent) {
+    const now = new Date();
+    if (intent === 'taken') return taken();
+    if (intent === 'askToday') return say(C.answerToday(state, now, pack));
+    if (intent === 'askNext') return say(C.answerNext(state, now, pack));
+    if (intent === 'askWhich') return say(C.answerWhich(state, now, pack));
+    if (intent === 'snooze' || intent === 'notYet') return snooze();
+    if (intent === 'help') return say(pack.say.helpText);
+    return say(pack.say.didntGet);
+  }
+
+  // ---------- actions ----------
+  async function taken() {
+    const now = new Date(), r = C.confirmTaken(state, now); save();
+    if (r.kind === 'taken') await say(pack.say.takenOk);
+    else if (r.kind === 'early') await say(C.fill(pack.say.earlyTaken, { time: r.doses[0].time }));
+    else if (r.kind === 'already') await say(C.fill(pack.say.alreadyTaken, { time: C.hm(new Date(r.at)) }));
+    else await say(pack.say.nothingDue);
+    if (r.doses) for (const m of C.lowStock(state).filter(m => r.doses.some(d => d.medId === m.id))) await say(C.fill(pack.say.lowStock, { name: m.name }));
+    render();
+  }
+  function snooze() {
+    const now = Date.now();
+    for (const d of C.dueNow(state, new Date())) { const k = keyOf(d); track[k] = track[k] || { count: 1, lastAt: now }; track[k].snoozeUntil = now + 10 * 60000; }
+    say(C.fill(pack.say.snoozed, { min: 10 }));
+  }
+  const keyOf = d => d.medId + '|' + d.date + '|' + d.time;
+
+  async function notifyFamily(dose) {
+    const f = state.settings.family; if (!f.enabled || !f.topic) return false;
+    const msg = C.familyMessage('missed', dose, state, pack);
+    try {
+      const res = await fetch(f.server.replace(/\/$/, '') + '/' + encodeURIComponent(f.topic), { method: 'POST', body: msg, headers: { Title: 'MedVoice', Priority: 'high', Tags: 'pill' } });
+      return res.ok;
+    } catch (e) { return false; }
+  }
+
+  // ---------- the reminder loop ----------
+  let busy = false;
+  async function tick() {
+    const now = new Date(); $('clock').textContent = C.hm(now);
+    if (busy) return; busy = true;
+    try {
+      const toRemind = [];
+      for (const d of C.dueNow(state, now)) {
+        const k = keyOf(d), t = track[k];
+        if (t && t.snoozeUntil > now.getTime()) continue;
+        const act = C.reminderAction(d, t, now, state.settings);
+        if (act === 'remind') { toRemind.push(d); track[k] = { count: (t ? t.count : 0) + 1, lastAt: now.getTime() }; }
+        else if (act === 'missed') { C.addLog(state, d, 'missed', now); save(); delete track[k]; notifyFamily(d); }
+      }
+      if (toRemind.length) {
+        render();
+        const again = toRemind.some(d => track[keyOf(d)].count > 1);
+        const names = [...new Set(toRemind.map(d => d.name))].join(pack.say.listSep);
+        if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(pack.ui.title, { body: names, tag: 'medvoice', requireInteraction: true });
+        await chime();
+        for (const d of toRemind) { const m = state.meds.find(x => x.id === d.medId); if (m && m.hasVoice) await playClip(m.id); }
+        await say(C.fill(again ? pack.say.remindAgain : pack.say.remind, { name: names }));
+        if (state.settings.autoListen) listen(8000);
+      } else render();
+    } finally { busy = false; }
+  }
+
+  // ---------- rendering ----------
+  function render() {
+    const now = new Date(), doses = C.dosesForDay(state, now), due = doses.filter(d => d.status === 'due');
+    $('dueCard').classList.toggle('hidden', !due.length);
+    if (due.length) {
+      $('dueNames').textContent = [...new Set(due.map(d => d.name))].join(pack.say.listSep);
+      $('dueTime').textContent = due[0].time;
+      const withPhoto = due.map(d => state.meds.find(m => m.id === d.medId)).find(m => m && m.photo);
+      $('duePhoto').classList.toggle('hidden', !withPhoto); if (withPhoto) $('duePhoto').src = withPhoto.photo;
+    }
+    const nx = C.nextDose(state, now);
+    $('nextCard').classList.toggle('hidden', !!due.length && !nx);
+    $('nextText').textContent = !state.meds.length ? pack.ui.nothingScheduled
+      : nx ? nx.time + ' · ' + doses.filter(d => d.status === 'later' && d.time === nx.time).map(d => d.name).join(pack.say.listSep)
+      : pack.ui.allDoneToday;
+    const ul = $('todayList'); ul.innerHTML = '';
+    const lab = { taken: pack.ui.statusTaken, missed: pack.ui.statusMissed, due: pack.ui.statusDue, later: pack.ui.statusLater, skipped: pack.ui.statusMissed };
+    for (const d of doses) {
+      const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+      a.textContent = d.time + '  ' + d.name; b.className = 'st ' + d.status; b.textContent = (d.status === 'taken' ? '✓ ' : d.status === 'missed' ? '✗ ' : '') + lab[d.status];
+      li.append(a, b); ul.appendChild(li);
+    }
+    renderMedList();
+  }
+  function renderMedList() {
+    const ul = $('medList'); if (!ul) return; ul.innerHTML = '';
+    for (const m of state.meds) {
+      const li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('button');
+      t.textContent = m.name + ' — ' + m.times.join(', ') + (typeof m.stock === 'number' ? ' (' + m.stock + ')' : '');
+      b.className = 'small'; b.textContent = pack.ui.edit; b.onclick = () => openForm(m);
+      li.append(t, b); ul.appendChild(li);
+    }
+    $('langCount').textContent = Object.keys(LANGS).length + ' languages';
+  }
+  function toast(t) { const el = $('toast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hidden'), 3500); }
+  function showHeard(t) { $('heard').textContent = t; }
+
+  // ---------- settings ----------
+  function openSettings() {
+    $('home').classList.add('hidden'); $('settings').classList.remove('hidden');
+    const s = state.settings; fillLangSelect($('langSel'));
+    $('rate').value = s.rate; $('repeatEvery').value = s.repeatEveryMin; $('maxRepeats').value = s.maxRepeats; $('autoListen').checked = s.autoListen;
+    const f = s.family; $('famOn').checked = f.enabled; $('famWho').value = f.who; $('famTopic').value = f.topic; $('famServer').value = f.server; $('famNames').checked = f.includeNames;
+    $('medForm').classList.add('hidden'); renderMedList(); try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function closeSettings() {
+    const s = state.settings;
+    s.rate = +$('rate').value; s.repeatEveryMin = Math.max(1, +$('repeatEvery').value || 5); s.maxRepeats = Math.max(0, +$('maxRepeats').value || 0); s.autoListen = $('autoListen').checked;
+    Object.assign(s.family, { enabled: $('famOn').checked, who: $('famWho').value.trim(), topic: $('famTopic').value.trim(), server: $('famServer').value.trim() || 'https://ntfy.sh', includeNames: $('famNames').checked });
+    save(); $('settings').classList.add('hidden'); $('home').classList.remove('hidden'); render();
+  }
+  function timeRow(v) {
+    const row = document.createElement('div'), i = document.createElement('input'), x = document.createElement('button');
+    row.className = 'timeRow'; i.type = 'time'; i.value = v || '08:00'; x.className = 'small'; x.textContent = '✕'; x.onclick = () => row.remove();
+    row.append(i, x); $('fTimes').appendChild(row);
+  }
+  async function openForm(m) {
+    editing = m ? m.id : null;
+    $('medForm').classList.remove('hidden'); $('fName').value = m ? m.name : ''; $('fTimes').innerHTML = '';
+    (m ? m.times : ['08:00']).forEach(timeRow);
+    $('fStock').value = m && typeof m.stock === 'number' ? m.stock : ''; $('fLow').value = m && typeof m.lowStockAt === 'number' ? m.lowStockAt : '';
+    $('fPhotoPrev').classList.toggle('hidden', !(m && m.photo)); if (m && m.photo) $('fPhotoPrev').src = m.photo;
+    $('fPhotoPrev').dataset.src = m && m.photo || ''; $('fPhoto').value = '';
+    $('fDelete').classList.toggle('hidden', !m);
+    const hasV = !!(m && m.hasVoice); $('fPlay').classList.toggle('hidden', !hasV); $('fDelVoice').classList.toggle('hidden', !hasV);
+    const mf = $('medForm'); if (mf.scrollIntoView) mf.scrollIntoView({ behavior: 'smooth' });
+  }
+  function saveForm() {
+    const name = $('fName').value.trim(); if (!name) { $('fName').focus(); return; }
+    const times = [...new Set([...$('fTimes').querySelectorAll('input')].map(i => i.value).filter(C.validTime))].sort();
+    if (!times.length) return;
+    const num = v => v === '' ? undefined : Math.max(0, parseInt(v, 10));
+    let m = state.meds.find(x => x.id === editing);
+    if (!m) { m = { id: 'm' + Date.now().toString(36), createdAt: Date.now() }; state.meds.push(m); editing = m.id; }
+    Object.assign(m, { name, times, stock: num($('fStock').value), lowStockAt: num($('fLow').value), photo: $('fPhotoPrev').dataset.src || undefined, hasVoice: m.hasVoice || !!pendingVoice });
+    if (pendingVoice) { voicePut(m.id, pendingVoice); pendingVoice = null; }
+    save(); $('medForm').classList.add('hidden'); renderMedList(); toast(pack.ui.saved);
+  }
+  function deleteMed() {
+    state.meds = state.meds.filter(m => m.id !== editing); voiceDel(editing); save(); $('medForm').classList.add('hidden'); renderMedList();
+  }
+  function photoPicked(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const img = new Image(); img.onload = () => {
+      const s = Math.min(1, 480 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', 0.75); $('fPhotoPrev').src = url; $('fPhotoPrev').dataset.src = url; $('fPhotoPrev').classList.remove('hidden');
+    }; img.src = URL.createObjectURL(file);
+  }
+  let pendingVoice = null;
+  async function toggleRec() {
+    if (recorder) { recorder.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), chunks = [];
+      recorder = new MediaRecorder(stream); recorder.ondataavailable = e => chunks.push(e.data);
+      recorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); pendingVoice = new Blob(chunks, { type: recorder.mimeType }); recorder = null;
+        $('fRec').textContent = pack.ui.recordVoice; $('fPlay').classList.remove('hidden'); };
+      recorder.start(); $('fRec').textContent = pack.ui.stopRec; setTimeout(() => recorder && recorder.stop(), 15000);
+    } catch (e) { toast(pack.ui.noMic); }
+  }
+  async function playForm() { if (pendingVoice) { new Audio(URL.createObjectURL(pendingVoice)).play(); } else if (editing) playClip(editing); }
+  async function delVoice() { pendingVoice = null; const m = state.meds.find(x => x.id === editing); if (m) { m.hasVoice = false; await voiceDel(m.id); save(); } $('fPlay').classList.add('hidden'); $('fDelVoice').classList.add('hidden'); }
+
+  function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+  async function shareSummary() {
+    const text = pack.ui.title + ' — ' + C.summaryText(state, new Date(), pack, 7);
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) {} }
+    try { await navigator.clipboard.writeText(text); } catch (e) {} toast(text);
+  }
+  function importData(e) {
+    const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+    r.onload = () => { try { const s = JSON.parse(r.result); if (!s.meds) throw 0; state = merge(C.defaultState(), s); save(); openSettings(); toast(pack.ui.saved); } catch (x) { toast('✗'); } };
+    r.readAsText(f);
+  }
+
+  // ---------- start ----------
+  async function start() {
+    $('start').classList.add('hidden');
+    try { if ('wakeLock' in navigator) { let wl = await navigator.wakeLock.request('screen'); document.addEventListener('visibilitychange', async () => { if (!document.hidden) wl = await navigator.wakeLock.request('screen'); }); } } catch (e) {}
+    try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
+    chime();
+    tick(); setInterval(tick, 15000);
+  }
+
+  function init() {
+    applyLang(pickLang());
+    fillLangSelect($('startLang'));
+    $('startLang').onchange = e => { state.settings.lang = e.target.value; save(); applyLang(e.target.value); };
+    $('langSel').onchange = e => { state.settings.lang = e.target.value; save(); applyLang(e.target.value); };
+    if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = checkVoice;
+    if (C.closeOldDays(state, new Date())) save();
+    $('startBtn').onclick = start;
+    $('takenBtn').onclick = taken; $('snoozeBtn').onclick = snooze; $('talkBtn').onclick = () => listen(8000);
+    $('openSettings').onclick = openSettings; $('closeSettings').onclick = closeSettings;
+    $('addMed').onclick = () => openForm(null); $('fAddTime').onclick = () => timeRow('12:00');
+    $('fSave').onclick = saveForm; $('fDelete').onclick = deleteMed; $('fPhoto').onchange = photoPicked;
+    $('fRec').onclick = toggleRec; $('fPlay').onclick = playForm; $('fDelVoice').onclick = delVoice;
+    $('famTest').onclick = async () => { closeSettingsSilently(); const ok = await notifyFamily({ name: 'test', time: C.hm(new Date()) }); toast(ok ? '✓' : '✗'); };
+    $('shareSum').onclick = shareSummary;
+    $('exportBtn').onclick = () => download('medvoice-backup.json', JSON.stringify(state, null, 1), 'application/json');
+    $('csvBtn').onclick = () => download('medvoice-history.csv', '\ufeff' + C.toCSV(state), 'text/csv');
+    $('importFile').onchange = importData;
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+    render();
+  }
+  function closeSettingsSilently() {
+    const f = state.settings.family;
+    Object.assign(f, { enabled: $('famOn').checked, who: $('famWho').value.trim(), topic: $('famTopic').value.trim(), server: $('famServer').value.trim() || 'https://ntfy.sh', includeNames: $('famNames').checked });
+    save();
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>
