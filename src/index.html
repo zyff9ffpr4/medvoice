@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e4f">
+<title>MedVoice</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Start overlay: browsers only allow sound after one tap -->
+<div id="start" class="overlay">
+  <button id="startBtn" class="huge green" data-i18n="tapToStart">Tap here to start</button>
+  <p class="hint" data-i18n="startHint"></p>
+  <select id="startLang" aria-label="Language"></select>
+</div>
+
+<main id="home" class="screen">
+  <header class="top">
+    <div id="clock" class="clock">--:--</div>
+    <button id="openSettings" class="icon" aria-label="Settings" title="Settings">⚙</button>
+  </header>
+
+  <section id="dueCard" class="card due hidden" aria-live="assertive">
+    <img id="duePhoto" class="photo hidden" alt="">
+    <div id="dueNames" class="due-names"></div>
+    <div id="dueTime" class="due-time"></div>
+    <button id="takenBtn" class="huge green" data-i18n="takenBtn">I took it</button>
+    <button id="snoozeBtn" class="big grey" data-i18n="snoozeBtn">Remind me in 10 minutes</button>
+  </section>
+
+  <section id="nextCard" class="card next" aria-live="polite">
+    <div class="label" data-i18n="nextDose">Next</div>
+    <div id="nextText" class="next-text"></div>
+  </section>
+
+  <button id="talkBtn" class="big blue" aria-live="polite"><span aria-hidden="true">🎤</span> <span id="talkLabel" data-i18n="talkBtn">Talk to me</span></button>
+  <div id="heard" class="heard" aria-live="polite"></div>
+
+  <section class="card">
+    <div class="label" data-i18n="todayList">Today</div>
+    <ul id="todayList" class="today"></ul>
+  </section>
+  <p class="disclaimer" data-i18n="disclaimer"></p>
+</main>
+
+<main id="settings" class="screen hidden">
+  <header class="top">
+    <button id="closeSettings" class="big grey back" data-i18n="back">Back</button>
+    <h1 data-i18n="settings">Settings</h1>
+  </header>
+
+  <section class="card form">
+    <label><span data-i18n="language">Language</span><select id="langSel"></select></label>
+    <p id="voiceWarn" class="warn hidden" data-i18n="noVoice"></p>
+    <label><span data-i18n="rate">Speaking speed</span><input id="rate" type="range" min="0.5" max="1.3" step="0.05"></label>
+    <label><span data-i18n="repeatEvery">Repeat every</span><input id="repeatEvery" type="number" min="1" max="60"></label>
+    <label><span data-i18n="maxRepeats">Repeats</span><input id="maxRepeats" type="number" min="0" max="10"></label>
+    <label class="check"><input id="autoListen" type="checkbox"> <span data-i18n="autoListen"></span></label>
+  </section>
+
+  <section class="card">
+    <ul id="medList" class="meds"></ul>
+    <button id="addMed" class="big green" data-i18n="addMed">Add a medicine</button>
+  </section>
+
+  <section id="medForm" class="card form hidden">
+    <label><span data-i18n="medName">Name</span><input id="fName" type="text" maxlength="60" autocomplete="off"></label>
+    <div><span class="label" data-i18n="times">Times</span><div id="fTimes"></div>
+      <button id="fAddTime" class="small" data-i18n="addTime">Add a time</button></div>
+    <label><span data-i18n="stock">Pills left</span><input id="fStock" type="number" min="0"></label>
+    <label><span data-i18n="lowStockAt">Warn at</span><input id="fLow" type="number" min="0"></label>
+    <label><span data-i18n="photo">Photo</span><input id="fPhoto" type="file" accept="image/*" capture="environment"></label>
+    <img id="fPhotoPrev" class="photo small hidden" alt="">
+    <div class="row">
+      <button id="fRec" class="small" data-i18n="recordVoice">Record</button>
+      <button id="fPlay" class="small hidden" data-i18n="playVoice">Play</button>
+      <button id="fDelVoice" class="small hidden" data-i18n="removeVoice">Remove</button>
+    </div>
+    <div class="row">
+      <button id="fSave" class="big green" data-i18n="save">Save</button>
+      <button id="fDelete" class="big red hidden" data-i18n="delete">Delete</button>
+    </div>
+  </section>
+
+  <section class="card form">
+    <div class="label" data-i18n="family">Family alerts</div>
+    <p class="hint" data-i18n="familyHelp"></p>
+    <label class="check"><input id="famOn" type="checkbox"> <span data-i18n="family"></span></label>
+    <label><span data-i18n="familyWho">Name</span><input id="famWho" type="text" maxlength="40"></label>
+    <label><span data-i18n="familyTopic">Topic</span><input id="famTopic" type="text" maxlength="64" autocomplete="off"></label>
+    <label><span>ntfy server</span><input id="famServer" type="url"></label>
+    <label class="check"><input id="famNames" type="checkbox"> <span data-i18n="includeNames"></span></label>
+    <button id="famTest" class="small" data-i18n="testAlert">Send a test</button>
+  </section>
+
+  <section class="card form">
+    <button id="shareSum" class="small" data-i18n="shareSummary">Share summary</button>
+    <button id="exportBtn" class="small" data-i18n="exportData">Back up</button>
+    <label class="small filebtn"><span data-i18n="importData">Restore</span><input id="importFile" type="file" accept="application/json"></label>
+    <button id="csvBtn" class="small" data-i18n="csv">CSV</button>
+  </section>
+  <p class="disclaimer" data-i18n="disclaimer"></p>
+  <p class="about">MedVoice · MIT License · <span id="langCount"></span></p>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<!-- language packs: one file per language -->
+<script src="langs/en.js"></script>
+<!--LANGS-->
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
