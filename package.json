@@ -1,6 +1,6 @@
 {
   "name": "medvoice",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Multilingual voice medicine reminder for older adults (27 languages, offline)",
   "license": "MIT",
   "scripts": {

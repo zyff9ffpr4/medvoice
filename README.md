@@ -1,15 +1,17 @@
 # MedVoice · 多语言老人语音吃药提醒
 
-> 27 种语言放在同一个下载包里。到点开口提醒，老人说一句"吃了"就记下来，还能问"今天吃药了吗"；漏吃会自动告诉家人。离线可用，免费开源（MIT）。
->
-> One download, 27 languages. It speaks the reminder, logs the dose when the older person says "taken", answers "did I take my medicine today?", and tells the family when a dose is missed. Works offline. Free and open source (MIT).
+**到点开口叫老人吃药，老人说一句"吃了"就记好；漏吃了通知家人。27 种语言，免费，不用注册。**
+
+**It says when it is time for a medicine, logs the dose when the older person says "taken", and alerts the family if a dose is missed. 27 languages, free, no account.**
+
+### [▶ 打开就能用 · Try it in your browser](https://zyff9ffpr4.github.io/medvoice/app/)
+
+![演示：到点提醒，说"吃了"，再问"今天吃药了吗" · Demo: reminder, "taken", "did I take my medicine today?"](docs/demo.gif)
 
 **⚠️ 安全说明 / Safety:** 本软件只负责提醒和记录，不提供任何用药建议，不能代替医生或药师。用多少、什么时候吃，请遵医嘱。
 This app only reminds and records. It never gives dosing or medical advice and does not replace a doctor or pharmacist.
 
-[中文](#中文说明) · [English](#english)
-
-![手机界面截图 · Phone screenshots](docs/screenshot.png)
+[中文](#中文说明) · [English](#english) · [帮忙校对翻译 / Help with a language](#帮忙校对翻译--help-with-a-language)
 
 ---
 
@@ -26,10 +28,14 @@ This app only reminds and records. It never gives dosing or medical advice and d
 - **对老人友好**：大字、按钮少、屏幕常亮、自动跟随手机语言、阿拉伯语等从右到左的文字正确显示。
 - **27 种语言**：English、简体中文、新加坡中英混说、粤語、Bahasa Melayu、Bahasa Indonesia、हिन्दी、বাংলা、اردو、العربية、Español、Português、Français、Deutsch、Italiano、Русский、日本語、한국어、Tiếng Việt、ไทย、Türkçe、தமிழ்、తెలుగు、मराठी、Filipino、Kiswahili、فارسی。
 
-### 三种用法
-1. **最简单：一个文件**。打开 [`dist/MedVoice-all-languages.html`](dist/MedVoice-all-languages.html)，点右上角的下载按钮（Download raw file），把下载的文件发到手机或平板，用 Chrome 打开即可，所有语言都在里面，不用安装。
-2. **装成手机应用（推荐长期用）**。把 `app/` 文件夹放到任意静态网站（例如 GitHub Pages），用手机 Chrome 打开后选"添加到主屏幕"。装好后断网也能用。
-3. **电脑上试**：在项目目录运行 `npx serve app`，浏览器打开显示的地址。
+### 一分钟试用
+1. 用手机 Chrome 打开 [在线版](https://zyff9ffpr4.github.io/medvoice/app/)，点"点这里开始"。
+2. 点"添加药品"，随便写个药名，时间设成现在，保存后返回。
+3. 十几秒内它会开口提醒。说"吃了"，或者按绿色大按钮。
+
+觉得合适，就在 Chrome 菜单里选"添加到主屏幕"，以后像普通应用一样打开，断网也能用。
+
+不想用在线版，也可以下载 [`MedVoice-all-languages.html`](dist/MedVoice-all-languages.html)（点右上角的下载按钮），所有语言都在这一个文件里。
 
 ### 给老人设置（建议由子女完成）
 1. 打开后先点"点这里开始"（浏览器规定要先点一下才能出声）。
@@ -41,9 +47,8 @@ This app only reminds and records. It never gives dosing or medical advice and d
 - 页面要一直开着才会按时提醒；关掉或手机休眠后不能保证准时。专用旧手机最稳。
 - 半夜的药要特别注意：默认设置下，晚上 23:40 以后的药如果到零点还没确认，就不会再提醒，也不会通知家人。
 - 朗读用的是设备自带语音。如果设备没有某种语言的语音包，会显示文字并响提示音（设置里会提示）。
-- 语音识别依赖浏览器：Android 上的 Chrome 支持最好，通常需要联网；不支持时用大按钮。
+- 语音识别依赖浏览器：Android 上的 Chrome 支持最好，通常需要联网，说的话会传到浏览器厂商的服务器去识别；不想用语音，就按大按钮。
 - 漏吃通知需要联网；录音保存在本机，备份文件里不包含录音。
-- 除中文、英文外，其他语言由 AI 起草，欢迎母语者校对。
 
 ### 加一种新语言
 复制 `src/langs/en.js`，改文件名和里面的语言代码，把文字翻译好（保留 `{name}` 这类占位符），在 `intents` 里写上当地人会说的口语，然后运行：
@@ -66,18 +71,26 @@ node tools/build.js         # 重新生成 app/ 和单文件版
 - **Low-stock warning, weekly summary, CSV export, backup and restore.**
 - **Elder-friendly**: large type, few buttons, screen kept awake, follows the device language, right-to-left scripts supported.
 
-### Three ways to run it
-1. **One file**: open [`dist/MedVoice-all-languages.html`](dist/MedVoice-all-languages.html), click *Download raw file*, then open it on the phone or tablet in Chrome. Every language is inside.
-2. **Installable app (PWA)**: host the `app/` folder on any static site and choose "Add to Home screen". Works offline afterwards.
-3. **Try on a computer**: `npx serve app`.
+### Try it in one minute
+1. Open the [web app](https://zyff9ffpr4.github.io/medvoice/app/) in Chrome on a phone and tap *Tap here to start*.
+2. Tap *Add a medicine*, type any name, set the time to now, save and go back.
+3. Within about 15 seconds it speaks. Say "taken" or press the big green button.
+
+To keep it, choose *Add to Home screen* in the Chrome menu. It then opens like an app and works offline.
+
+Prefer a file? Download [`MedVoice-all-languages.html`](dist/MedVoice-all-languages.html) (*Download raw file*); every language is inside. To host it yourself, put the `app/` folder on any static site.
 
 ### Limits
 - The page must stay open for on-time reminders; a dedicated old phone or tablet on charge works best.
 - Late-night doses: with the default settings, a dose due after about 23:40 that is still unconfirmed at midnight is no longer repeated and does not alert the family.
 - Speech uses the device's own voices; if a language voice is missing, text and a chime are shown instead.
-- Speech recognition depends on the browser (best on Chrome for Android, usually online). The big button always works.
+- Speech recognition depends on the browser (best on Chrome for Android). It is usually online, and the browser vendor's server processes what is said. The big button always works without it.
 - Family alerts need internet. Recorded voices stay on the device and are not in the backup file.
-- Translations other than Chinese and English were drafted by AI; native-speaker review is welcome.
+
+### 帮忙校对翻译 / Help with a language
+除中文、英文外，其他 25 种语言由 AI 起草，还没有母语者校对。如果其中有你的母语，打开 `src/langs/` 里对应的文件看一遍，[告诉我们哪句不自然](https://github.com/zyff9ffpr4/medvoice/issues/new)，不会写代码也可以。
+
+All languages except Chinese and English were drafted by AI and still need a native speaker. If yours is on the list, read its file in `src/langs/` and [tell us what sounds wrong](https://github.com/zyff9ffpr4/medvoice/issues/new). No coding needed.
 
 ### Development
 ```
@@ -94,7 +107,7 @@ src/app.js       interface, speech, recording, family alerts
 src/langs/*.js   one file per language
 app/             built installable web app
 dist/            built single-file version
-docs/            comparison of existing projects and language coverage
+docs/            demo and comparison of existing projects
 ```
 
 ### License
