@@ -98,3 +98,26 @@ test('every pack can render every spoken line without leftover braces', () => {
   for (const [code, p] of Object.entries(L)) for (const [k, v] of Object.entries(p.say))
     assert.equal(/\{\w+\}/.test(C.fill(v, vars)), false, `${code}.${k}`);
 });
+
+test('a time that had passed when it was added does not count that day', () => {
+  const s = C.defaultState();
+  s.meds = [{ id: 'a', name: 'A', times: ['08:00', '20:00'], createdAt: at(16, 0).getTime() }];
+  assert.equal(C.dueNow(s, at(16, 1)).length, 0);              // no wrong reminder at 16:01
+  assert.equal(C.nextDose(s, at(16, 1)).time, '20:00');
+  assert.equal(C.dueNow(s, at(8, 0, 23)).length, 1);           // counts from the next day
+  const n = C.closeOldDays(s, at(7, 0, 23));
+  assert.equal(n, 1); assert.equal(s.log[0].time, '20:00');    // 08:00 is not logged as missed
+});
+
+test('setting the time to about now still reminds, to try it out', () => {
+  const s = C.defaultState();
+  s.meds = [{ id: 'a', name: 'A', times: ['16:00'], createdAt: at(16, 2).getTime() }];
+  assert.equal(C.dueNow(s, at(16, 2)).length, 1);
+});
+
+test('a time added later to an old medicine starts from then', () => {
+  const s = C.defaultState();
+  s.meds = [{ id: 'a', name: 'A', times: ['08:00', '20:00'], createdAt: at(9, 0, 1).getTime(), since: { '08:00': at(16, 0).getTime() } }];
+  assert.equal(C.dueNow(s, at(16, 1)).length, 0);
+  assert.equal(C.dueNow(s, at(8, 0, 23)).length, 1);
+});
