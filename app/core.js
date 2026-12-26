@@ -32,6 +32,18 @@
     return state.log.find(l => l.medId === medId && l.date === date && l.time === time);
   }
 
+  /**
+   * A time that had already passed when it was typed in does not count for that day:
+   * adding an 08:00 medicine at 16:00 must not remind now, or be logged as missed.
+   * The 5 minutes let someone set "now" to try the reminder.
+   */
+  function addedTooLate(med, time, date) {
+    const since = (med.since && med.since[time]) || med.createdAt;
+    if (!since) return false;
+    const s = new Date(since), sKey = dateKey(s);
+    return date < sKey || (date === sKey && toMin(time) < nowMin(s) - 5);
+  }
+
   /** All doses for a date with their status. */
   function dosesForDay(state, now) {
     const date = dateKey(now), m = nowMin(now), out = [];
@@ -39,6 +51,7 @@
       if (med.active === false) continue;
       for (const time of [...med.times].sort()) {
         const l = findLog(state, med.id, date, time);
+        if (!l && addedTooLate(med, time, date)) continue;
         let status = l ? l.status : (toMin(time) <= m ? 'due' : 'later');
         out.push({ medId: med.id, name: med.name, time, date, status, at: l && l.at });
       }
@@ -203,7 +216,7 @@
       if (key >= today) continue;
       for (const med of state.meds) {
         if (med.active === false || !med.createdAt || med.createdAt > d.getTime()) continue;
-        for (const time of med.times) if (!findLog(state, med.id, key, time)) {
+        for (const time of med.times) if (!findLog(state, med.id, key, time) && !addedTooLate(med, time, key)) {
           state.log.push({ medId: med.id, date: key, time, status: 'missed', at: d.getTime(), auto: true }); n++;
         }
       }
