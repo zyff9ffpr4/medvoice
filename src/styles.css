@@ -20,6 +20,7 @@ button,.filebtn{font:inherit;border-radius:16px;border:0;cursor:pointer;color:#f
 .big{display:block;width:100%;min-height:76px;font-size:1.05rem;font-weight:700;margin:8px 0}
 .small{min-height:56px;padding:0 18px;margin:6px 6px 6px 0;font-size:.85rem;background:var(--grey);color:var(--fg);display:inline-flex;align-items:center}
 .filebtn input{display:none}
+.form label.filebtn{display:inline-flex;flex-direction:row;align-items:center;margin:6px 6px 6px 0}
 .green{background:var(--green)}.green:active{background:var(--green2)}
 .blue{background:var(--blue)}.red{background:var(--red)}.grey{background:var(--grey);color:var(--fg)}
 .back{width:auto;padding:0 20px}
@@ -44,6 +45,6 @@ input[type=text],input[type=number],input[type=url],input[type=time],select{font
 .about{color:var(--muted);font-size:.7rem;text-align:center}
 .overlay{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;z-index:9;text-align:center}
 .overlay .huge{max-width:560px}
-.overlay select{margin-top:16px}
+.overlay select{margin-top:16px;width:100%;max-width:560px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:14px;font-size:.9rem;z-index:10}
 [dir=rtl] .today li,[dir=rtl] .meds li{flex-direction:row-reverse}

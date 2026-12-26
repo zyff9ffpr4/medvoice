@@ -177,10 +177,11 @@
       $('duePhoto').classList.toggle('hidden', !withPhoto); if (withPhoto) $('duePhoto').src = withPhoto.photo;
     }
     const nx = C.nextDose(state, now);
+    $('firstMed').classList.toggle('hidden', !!state.meds.length);
     $('nextCard').classList.toggle('hidden', !!due.length && !nx);
     $('nextText').textContent = !state.meds.length ? pack.ui.nothingScheduled
       : nx ? nx.time + ' · ' + doses.filter(d => d.status === 'later' && d.time === nx.time).map(d => d.name).join(pack.say.listSep)
-      : pack.ui.allDoneToday;
+      : !doses.length ? tomorrowText(now) : pack.ui.allDoneToday;
     const ul = $('todayList'); ul.innerHTML = '';
     const lab = { taken: pack.ui.statusTaken, missed: pack.ui.statusMissed, due: pack.ui.statusDue, later: pack.ui.statusLater, skipped: pack.ui.statusMissed };
     for (const d of doses) {
@@ -189,6 +190,14 @@
       li.append(a, b); ul.appendChild(li);
     }
     renderMedList();
+  }
+  // a medicine added after today's time: show the weekday, so "nothing today" is not read as "all taken"
+  function tomorrowText(now) {
+    const d = new Date(now); d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0);
+    const next = C.nextDose(state, d) || C.dueNow(state, d)[0]; if (!next) return pack.ui.nothingScheduled;
+    const names = C.dosesForDay(state, d).filter(x => x.time === next.time).map(x => x.name).join(pack.say.listSep);
+    let day = ''; try { day = new Intl.DateTimeFormat(pack.meta.tts, { weekday: 'long' }).format(d) + ' '; } catch (e) {}
+    return day + next.time + ' · ' + names;
   }
   function renderMedList() {
     const ul = $('medList'); if (!ul) return; ul.innerHTML = '';
@@ -240,7 +249,9 @@
     const num = v => v === '' ? undefined : Math.max(0, parseInt(v, 10));
     let m = state.meds.find(x => x.id === editing);
     if (!m) { m = { id: 'm' + Date.now().toString(36), createdAt: Date.now() }; state.meds.push(m); editing = m.id; }
-    Object.assign(m, { name, times, stock: num($('fStock').value), lowStockAt: num($('fLow').value), photo: $('fPhotoPrev').dataset.src || undefined, hasVoice: m.hasVoice || !!pendingVoice });
+    const old = m.times || [], since = {}; // a time added later starts counting from now
+    for (const t of times) { if (m.times && !old.includes(t)) since[t] = Date.now(); else if (m.since && m.since[t]) since[t] = m.since[t]; }
+    Object.assign(m, { name, times, since, stock: num($('fStock').value), lowStockAt: num($('fLow').value), photo: $('fPhotoPrev').dataset.src || undefined, hasVoice: m.hasVoice || !!pendingVoice });
     if (pendingVoice) { voicePut(m.id, pendingVoice); pendingVoice = null; }
     save(); $('medForm').classList.add('hidden'); renderMedList(); toast(pack.ui.saved);
   }
@@ -300,7 +311,7 @@
     $('startBtn').onclick = start;
     $('takenBtn').onclick = taken; $('snoozeBtn').onclick = snooze; $('talkBtn').onclick = () => listen(8000);
     $('openSettings').onclick = openSettings; $('closeSettings').onclick = closeSettings;
-    $('addMed').onclick = () => openForm(null); $('fAddTime').onclick = () => timeRow('12:00');
+    $('addMed').onclick = () => openForm(null); $('firstMed').onclick = () => { openSettings(); openForm(null); }; $('fAddTime').onclick = () => timeRow('12:00');
     $('fSave').onclick = saveForm; $('fDelete').onclick = deleteMed; $('fPhoto').onchange = photoPicked;
     $('fRec').onclick = toggleRec; $('fPlay').onclick = playForm; $('fDelVoice').onclick = delVoice;
     $('famTest').onclick = async () => { closeSettingsSilently(); const ok = await notifyFamily({ name: 'test', time: C.hm(new Date()) }); toast(ok ? '✓' : '✗'); };
